@@ -1,0 +1,243 @@
+// This work is licensed under a Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) https://creativecommons.org/licenses/by-nc-sa/4.0/
+// Original: "Dynamic Price Oscillator (Zeiierman)" © Zeiierman
+// Derivative work: stationary normalization, percentile OB/OS, momentum/extension split,
+// windowed multi-pivot divergence (confluence + connecting lines), optional volume weighting, regime filter.
+//
+// ---------------------------------------------------------------------------
+// v2 — SIGNAL-AFFECTING changes. All three are reverted by "Legacy (v1) Signal
+//      Behaviour" so you can A/B them against v1 on your own charts:
+//        1. momentum leg divided by ATR * sqrt(length), so the momentum and
+//           extension legs share a scale (an N-bar move scales with sqrt(N) x
+//           per-bar vol; ATR is per-bar vol, so the unscaled ratio ran ~7x hot
+//           and the "equal average" was really about 80/20 momentum).
+//        2. volume multiplier bounded symmetrically [0.5, 2.0] instead of
+//           [0, 5.0] — it is a confidence weight on a SIGNED series, so an
+//           unbounded downside shrinks the oscillator rather than de-rating it.
+//        3. divergence anchors use the price swing extreme within the pivot
+//           window instead of the high/low of the oscillator's own pivot bar.
+//           Oscillator pivots sit 1-3 bars off price pivots because of the EMA.
+//
+// v2 — DEFECT fixes. Not reversible; the prior behaviour was simply wrong:
+//        - na volume (many FX / index symbols) propagated through momATR and
+//          blanked the entire oscillator whenever volume weighting was on.
+//        - volume SMA of zero divided into ~1e-10, producing a garbage ratio.
+//        - pr[pivLB] was only referenced inside conditional blocks, so Pine's
+//          history-buffer inference could come up short and abort the script.
+//          Hoisted to global scope, along with the pivot price references.
+//        - OB/OS shapes and alerts were level-true, firing every bar in the
+//          zone. Now edge-triggered on zone entry; the background shading
+//          still spans the whole zone, so the visual is unchanged.
+//        - minBack >= maxBack silently disabled every divergence with no
+//          indication. maxBack is now clamped to stay above minBack.
+//        - trueRange returned na on bar 0, pushing the ATR seed out a bar.
+//        - "Dynamic Mean" recomputed an SMA the band function already had.
+//        - regime-filter tooltip described the opposite of what it does.
+//        - alert prefix "DPO" collides with the standard Detrended Price
+//          Oscillator. Renamed to "DynPO".
+// ---------------------------------------------------------------------------
+//@version=5
+indicator("Dynamic Price Oscillator Pro (Zeiierman, improved)", precision=2, max_lines_count=500)
+
+// ~~ Tooltips {
+t1  = "Lookback for momentum, extension basis and ATR normalization. Longer = smoother, fewer signals."
+t2  = "EMA smoothing applied to the oscillator. Higher = smoother but more lag."
+t3  = "Percentile window for overbought/oversold. The oscillator is ranked against this many bars of its own history."
+t4  = "Weight momentum by relative volume. Distinguishes high-conviction moves from low-volume drift. Ignored on symbols that report no volume."
+t5  = "Pairs OB/OS with the trend SMA: oversold fires only while price is ABOVE the SMA (a dip inside an uptrend), overbought only while price is BELOW it (a rally inside a downtrend). This trades WITH the major trend and AGAINST the short-term extension. Consequence: it cannot flag a major top or bottom, because at a real turn price is still on the other side of the SMA."
+t6  = "Pivot lookback/forward used to detect swing highs/lows for divergence. Also the confirmation lag: a divergence is only known this many bars after the pivot."
+t7  = "Only count a divergence when its swing pivot occurs in the OB/OS zone. Filters mid-range noise. Note this tests the same percentile the oscillator is built from, so it is a threshold, not independent confirmation."
+t8  = "Search window for the OTHER pivot: a divergence is matched only against pivots between Min and Max bars away. Min stops trivial adjacent-wiggle matches; Max stops spurious long-range lines. Max is clamped above Min."
+t9  = "Reverts the three signal-affecting v2 changes (sqrt(length) momentum scaling, symmetric volume clamp, swing-extreme divergence anchors) to reproduce v1 output. Toggle it to compare the two directly on the same chart."
+t10 = "Blend between the momentum leg and the extension leg. 0.5 reproduces the original equal average. Note the two legs are correlated: both measure recent displacement, one over `length` bars and one against an EMA whose centre of mass is about half that."
+// }
+
+// ~~ Inputs {
+legacyMode   = input.bool(false, "Legacy (v1) Signal Behaviour", group="Compatibility", tooltip=t9)
+
+length       = input.int(50, "Length", minval=1, group="Oscillator", tooltip=t1)
+smoothFactor = input.int(5,  "Smoothing Factor", minval=1, group="Oscillator", tooltip=t2)
+momWeight    = input.float(0.5, "Momentum Weight", minval=0, maxval=1, step=0.05, group="Oscillator", tooltip=t10)
+useVolume    = input.bool(false, "Weight Momentum by Volume", group="Oscillator", tooltip=t4)
+
+rankLen      = input.int(250, "OB/OS Percentile Window", minval=10, group="Overbought / Oversold", tooltip=t3)
+obLevel      = input.float(85, "Overbought Percentile", minval=50, maxval=100, group="Overbought / Oversold")
+osLevel      = input.float(15, "Oversold Percentile",   minval=0,  maxval=50,  group="Overbought / Oversold")
+
+useRegime    = input.bool(true, "Filter OB/OS by Trend Regime", group="Regime Filter", tooltip=t5)
+trendLen     = input.int(200, "Trend SMA Length", minval=1, group="Regime Filter")
+
+showDiv      = input.bool(true, "Show Divergences", group="Divergence")
+pivLB        = input.int(5, "Divergence Pivot Lookback", minval=1, group="Divergence", tooltip=t6)
+divConflu    = input.bool(true, "Require OB/OS Confluence", group="Divergence", tooltip=t7)
+minBack      = input.int(5,  "Min Bars Between Pivots", minval=1, group="Divergence", tooltip=t8)
+maxBack      = input.int(60, "Max Bars Between Pivots", minval=2, maxval=2000, group="Divergence", tooltip=t8)
+divWidth     = input.int(2, "Divergence Line Width", minval=1, group="Divergence")
+
+showMom      = input.bool(false, "Show Raw Momentum Line", group="Display")
+showBands    = input.bool(true,  "Show Bollinger Bands",   group="Display")
+// }
+
+// ~~ Functions {
+trueRange(h, l, c) =>
+    na(c[1]) ? h - l : math.max(h - l, math.abs(h - c[1]), math.abs(l - c[1]))
+
+bollingerBands(src, len, mult) =>
+    b = ta.sma(src, len)
+    d = mult * ta.stdev(src, len)
+    [b + d, b - d, b]
+// }
+
+// ~~ Stationary oscillator (ATR-normalized, zero-centered) {
+atr     = ta.ema(trueRange(high, low, close), length)
+atrSafe = na(atr) ? na : math.max(atr, syminfo.mintick)
+basis   = ta.ema(close, length)
+
+// nz() keeps a na-volume symbol from blanking the oscillator; the `not na(volume)`
+// test then neutralises the weight entirely on those symbols.
+volSma  = ta.sma(nz(volume), length)
+volRaw  = volSma > 0 ? nz(volume) / volSma : 1.0
+volClmp = legacyMode ? math.min(volRaw, 5.0) : math.max(math.min(volRaw, 2.0), 0.5)
+volMult = useVolume and not na(volume) ? volClmp : 1.0
+
+// sqrt(length) puts an N-bar displacement on the same footing as a 1-bar ATR.
+momScale = legacyMode ? 1.0 : math.sqrt(length)
+
+momATR  = (close - close[length]) / (atrSafe * momScale) * volMult
+distATR = (close - basis)         / atrSafe
+
+// momWeight 0.5 is identical to the original math.avg().
+oscillator = ta.ema(momWeight * momATR + (1 - momWeight) * distATR, smoothFactor)
+// }
+
+// ~~ Overbought / Oversold via percentile rank {
+pr = ta.percentrank(oscillator, rankLen)
+
+trendSma  = ta.sma(close, trendLen)
+uptrend   = close > trendSma
+downtrend = close < trendSma
+
+// zone = the level condition (drives shading); the edge drives shapes and alerts.
+obZone = (pr >= obLevel) and (not useRegime or not uptrend)
+osZone = (pr <= osLevel) and (not useRegime or not downtrend)
+
+overbought = obZone and not obZone[1]
+oversold   = osZone and not osZone[1]
+// }
+
+// ~~ Bollinger Bands on the oscillator (visual context) {
+[bbHigh, bbLow, mean]      = bollingerBands(oscillator, rankLen, 1)
+[bbHighExp, bbLowExp, _mn] = bollingerBands(oscillator, rankLen, 2)
+// }
+
+// ~~ Windowed multi-pivot divergence {
+ph = ta.pivothigh(oscillator, pivLB, pivLB)
+pl = ta.pivotlow(oscillator,  pivLB, pivLB)
+
+// Hoisted to global scope. These are referenced only inside the conditional
+// blocks below; leaving them there lets Pine under-infer the history buffer
+// (pr) and prevents ta.* from running on every bar (highest/lowest).
+prPiv    = pr[pivLB]
+pivHiWin = ta.highest(high, pivLB * 2 + 1)[pivLB]
+pivLoWin = ta.lowest(low,   pivLB * 2 + 1)[pivLB]
+pivHi    = legacyMode ? high[pivLB] : pivHiWin
+pivLo    = legacyMode ? low[pivLB]  : pivLoWin
+
+// Clamp instead of erroring: an inverted pair used to disable divergences silently.
+maxBackEff = math.max(maxBack, minBack + 1)
+
+// rolling history of recent pivots (declare each on its own line)
+var float[] phOsc = array.new_float()
+var float[] phPx  = array.new_float()
+var int[]   phBar = array.new_int()
+var float[] plOsc = array.new_float()
+var float[] plPx  = array.new_float()
+var int[]   plBar = array.new_int()
+
+bearDiv = false
+bullDiv = false
+
+if not na(ph)
+    curBar   = bar_index - pivLB
+    curPrice = pivHi
+    // drop pivots older than the search window.
+    // NB: do not rely on `and` short-circuiting here; guard array.get() with a nested if.
+    keepPruning = array.size(phBar) > 0
+    while keepPruning
+        if (curBar - array.get(phBar, 0)) > maxBackEff
+            array.shift(phOsc)
+            array.shift(phPx)
+            array.shift(phBar)
+            keepPruning := array.size(phBar) > 0
+        else
+            keepPruning := false
+    // scan newest -> oldest for the first valid bearish divergence (price HH, osc LH)
+    if array.size(phBar) > 0
+        for i = array.size(phBar) - 1 to 0
+            if (curBar - array.get(phBar, i)) >= minBack and ph < array.get(phOsc, i) and curPrice > array.get(phPx, i) and (not divConflu or prPiv >= obLevel)
+                bearDiv := true
+                if showDiv
+                    line.new(array.get(phBar, i), array.get(phOsc, i), curBar, ph, xloc=xloc.bar_index, color=color.new(#f23645, 0), width=divWidth)
+                break
+    array.push(phOsc, ph)
+    array.push(phPx, curPrice)
+    array.push(phBar, curBar)
+
+if not na(pl)
+    curBar   = bar_index - pivLB
+    curPrice = pivLo
+    keepPruning = array.size(plBar) > 0
+    while keepPruning
+        if (curBar - array.get(plBar, 0)) > maxBackEff
+            array.shift(plOsc)
+            array.shift(plPx)
+            array.shift(plBar)
+            keepPruning := array.size(plBar) > 0
+        else
+            keepPruning := false
+    // scan newest -> oldest for the first valid bullish divergence (price LL, osc HL)
+    if array.size(plBar) > 0
+        for i = array.size(plBar) - 1 to 0
+            if (curBar - array.get(plBar, i)) >= minBack and pl > array.get(plOsc, i) and curPrice < array.get(plPx, i) and (not divConflu or prPiv <= osLevel)
+                bullDiv := true
+                if showDiv
+                    line.new(array.get(plBar, i), array.get(plOsc, i), curBar, pl, xloc=xloc.bar_index, color=color.new(#089981, 0), width=divWidth)
+                break
+    array.push(plOsc, pl)
+    array.push(plPx, curPrice)
+    array.push(plBar, curBar)
+// }
+
+// ~~ Plots {
+hline(0, "Zero", color=color.new(color.gray, 60), linestyle=hline.style_dotted)
+
+p1 = plot(oscillator, "Dynamic Price Oscillator", color=color.rgb(227, 161, 54), linewidth=2)
+plot(showMom ? momATR : na, "Raw Momentum", color=color.new(color.purple, 30))
+plot(mean, "Dynamic Mean", color=color.new(#f7cb85, 0))
+
+p2 = plot(showBands ? bbHigh    : na, "Bollinger High",          color=color.new(#089981, 60))
+p3 = plot(showBands ? bbHighExp : na, "Expanded Bollinger High", color=color.new(#089981, 0))
+p4 = plot(showBands ? bbLow     : na, "Bollinger Low",           color=color.new(#f23645, 60))
+p5 = plot(showBands ? bbLowExp  : na, "Expanded Bollinger Low",  color=color.new(#f23645, 0))
+
+fill(p1, p2, showBands and oscillator > bbHigh    ? color.new(#089981, 80) : na, "Osc Above BB High")
+fill(p1, p3, showBands and oscillator > bbHighExp ? color.new(#089981, 80) : na, "Osc Above Exp BB High")
+fill(p1, p4, showBands and oscillator < bbLow     ? color.new(#f23645, 80) : na, "Osc Below BB Low")
+fill(p1, p5, showBands and oscillator < bbLowExp  ? color.new(#f23645, 80) : na, "Osc Below Exp BB Low")
+
+plotshape(overbought, "Overbought", shape.triangledown, location.top,    color=color.new(#f23645, 0), size=size.tiny)
+plotshape(oversold,   "Oversold",   shape.triangleup,   location.bottom, color=color.new(#089981, 0), size=size.tiny)
+
+plotshape(showDiv and bearDiv, "Bearish Divergence", shape.labeldown, location.top,    color=color.new(#f23645, 0), text="D", textcolor=color.white, size=size.tiny, offset=-pivLB)
+plotshape(showDiv and bullDiv, "Bullish Divergence", shape.labelup,   location.bottom, color=color.new(#089981, 0), text="D", textcolor=color.white, size=size.tiny, offset=-pivLB)
+
+// shading still spans the whole zone; only the markers edge-trigger.
+bgcolor(obZone ? color.new(#f23645, 90) : osZone ? color.new(#089981, 90) : na)
+// }
+
+// ~~ Alerts {
+// "DynPO" rather than "DPO" — DPO is the standard Detrended Price Oscillator.
+alertcondition(overbought, "Overbought",         "DynPO Pro: Overbought")
+alertcondition(oversold,   "Oversold",           "DynPO Pro: Oversold")
+alertcondition(bearDiv,    "Bearish Divergence", "DynPO Pro: Bearish divergence")
+alertcondition(bullDiv,    "Bullish Divergence", "DynPO Pro: Bullish divergence")
+// }
