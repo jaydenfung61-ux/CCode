@@ -1,0 +1,436 @@
+<title>TSX30 2026 Research Book</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: research book. Masthead, market context, screening table, then one profile per name in TSX30 rank order. */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --fg:#14201f; --muted:#5a6a69; --line:#d9e1e1;
+  --accent:#0d6b63; --accent-soft:#e2f0ee;
+  --good:#1f7a3f; --warn:#a86a00; --bad:#b3362d;
+  --good-soft:#e5f3ea; --warn-soft:#fbf0dc; --bad-soft:#f8e5e3;
+  --track:#e6ecec;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1716; --surface:#16211f; --fg:#e4ecea; --muted:#93a5a2; --line:#28363a;
+  --accent:#4fc1b3; --accent-soft:#183531;
+  --good:#5fc882; --warn:#e3a640; --bad:#ef7a6f;
+  --good-soft:#173225; --warn-soft:#352914; --bad-soft:#3a1c19;
+  --track:#24322f; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0f1716; --surface:#16211f; --fg:#e4ecea; --muted:#93a5a2; --line:#28363a;
+  --accent:#4fc1b3; --accent-soft:#183531;
+  --good:#5fc882; --warn:#e3a640; --bad:#ef7a6f;
+  --good-soft:#173225; --warn-soft:#352914; --bad-soft:#3a1c19;
+  --track:#24322f; color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:24px;font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.mono,.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+header{display:flex;flex-direction:column;gap:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted)}
+.disclaimer{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+section{display:flex;flex-direction:column;gap:16px}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ctx div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.ctx strong{font-family:var(--f-display);font-size:16px}
+.ctx span{font-size:14px;color:var(--muted)}
+.takeaways{display:flex;flex-direction:column;gap:10px;padding-left:20px;margin:0}
+.takeaways li{max-width:72ch}
+.chartbox{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto}
+.chartbox svg{display:block;min-width:640px;width:100%;height:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.controls button{font:500 13px var(--f-body);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.controls button:focus-visible,th button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:13.5px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.03em;text-transform:uppercase;position:sticky;top:0;background:var(--surface)}
+th button{all:unset;cursor:pointer}
+th button::after{content:"";margin-left:4px}
+th[aria-sort="ascending"] button::after{content:"\2191"}
+th[aria-sort="descending"] button::after{content:"\2193"}
+td.r,th.r{text-align:right}
+tbody tr:hover{background:var(--accent-soft)}
+td a{text-decoration:none;font-weight:600}
+.pill{display:inline-block;font:600 11.5px var(--f-body);padding:2px 9px;border-radius:999px;letter-spacing:.02em}
+.s-Constructive{background:var(--good-soft);color:var(--good)}
+.s-Neutral{background:var(--warn-soft);color:var(--warn)}
+.s-Cautious{background:var(--bad-soft);color:var(--bad)}
+.neg{color:var(--bad)}
+.cards{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
+.card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}
+.card-title{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rank{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px 18px}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.stat .v{font-family:var(--f-mono);font-size:15px;font-variant-numeric:tabular-nums}
+.range{display:flex;flex-direction:column;gap:4px}
+.range .bar{position:relative;height:8px;background:var(--track);border-radius:4px}
+.range .fill{position:absolute;left:0;top:0;bottom:0;background:var(--accent-soft);border-radius:4px}
+.range .dot{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--surface);transform:translate(-50%,-50%)}
+.range .ends{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.body{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px 28px}
+.body div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.body h4{margin:0;font:600 12px var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
+.body p{font-size:14.5px}
+.watch{font-size:14px;background:var(--accent-soft);border-radius:6px;padding:10px 12px}
+.watch b{font-weight:600}
+.sources{font-size:13.5px;display:flex;flex-direction:column;gap:6px;padding-left:20px;margin:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="eyebrow">Equity research &middot; Toronto Stock Exchange</span>
+  <h1>TSX30 2026: all thirty names, five months later</h1>
+  <p>The 2026 TSX30 ranks the thirty TSX companies with the best three-year dividend-adjusted share price gains to June 30, 2026. The list averaged 785%, the best since the program began in 2019, and 18 of the 30 are miners. This book profiles every name and asks the question that matters now: what is left after the run, given where the shares trade today.</p>
+  <div class="meta">
+    <span>Prices: TSX close, Nov 27, 2026 (CAD)</span>
+    <span>Market data: Questrade quotes</span>
+    <span>Prepared Nov 29, 2026</span>
+  </div>
+  <p class="disclaimer">This is research for discussion, not personalized investment advice. Stances are relative views based on public information, trailing figures and the current setup. They are not price targets. Trailing P/E and EPS come from the quote feed and can be distorted by impairments or one-time gains, which are flagged where they matter. Check filings before acting.</p>
+</header>
+
+<section>
+  <h2>Where the market stands</h2>
+  <div class="ctx">
+    <div><strong>Gold at a 14-month low</strong><span>Spot broke below US$3,800 on Nov 18, down from about US$4,146 on Nov 5, as the dollar firmed on December Fed hike expectations.</span></div>
+    <div><strong>Silver is about 60% off its peak</strong><span>Near US$46 in mid-November against a January 26 record of US$121.65. Silver names on this list have been hit hardest.</span></div>
+    <div><strong>AI hardware sold off</strong><span>The TSX tech sector fell with the U.S. AI trade. Celestica, Hut 8 and Hammond Power all trade far below their highs.</span></div>
+    <div><strong>TSX six-month low</strong><span>The Composite closed near 34,029 on Nov 19 after six straight down days, led by metal miners and technology.</span></div>
+  </div>
+  <h3>Key takeaways</h3>
+  <ul class="takeaways">
+    <li>Twenty-five of the thirty names trade at least 25% below their 52-week high. The median drawdown is about 38%. Most of this is a commodity and AI-sentiment reset, not a collapse in company fundamentals.</li>
+    <li>The names holding up best are the least exposed to metal prices: CES Energy (6% off high), Firan Technology (12%), Bird Construction (13%), G Mining (20%) and Skeena (22%). Their business momentum is visible in earnings, not just in a commodity price.</li>
+    <li>Producing gold miners with real earnings now trade at single-digit to low-teens trailing P/E: Kinross (7x), Aris (8.6x), DPM (10x), Lundin Gold (14.8x). At US$3,800 gold they remain highly profitable, so these screen as the best risk-adjusted value on the list.</li>
+    <li>Pre-revenue developers and explorers (Trilogy, Americas Gold and Silver, Aclara, AbraSilver, Faraday, Perpetua) carry the most risk. Their value depends on permits, financing and metal prices that have all moved against them at once.</li>
+    <li>Half the list repeats from 2025. Past TSX30 lists show that a three-year winner is not a forward signal by itself. Treat the list as a starting universe, not a buy list.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Distance from 52-week high</h2>
+  <p class="muted">Each bar is the Nov 27 close versus the 52-week high. Colour shows the stance in this book.</p>
+  <div class="chartbox"><svg id="ddchart" role="img" aria-label="Bar chart of each stock's percentage below its 52-week high"></svg></div>
+</section>
+
+<section>
+  <h2>Screening table</h2>
+  <div class="controls" id="filters" role="group" aria-label="Filter by sector"></div>
+  <div class="tablebox">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="rank" class="r"><button type="button">Rank</button></th>
+        <th data-k="t"><button type="button">Ticker</button></th>
+        <th data-k="name"><button type="button">Company</button></th>
+        <th data-k="sector"><button type="button">Sector</button></th>
+        <th data-k="gain" class="r"><button type="button">3-yr gain</button></th>
+        <th data-k="p" class="r"><button type="button">Price</button></th>
+        <th data-k="mcap" class="r"><button type="button">Mkt cap</button></th>
+        <th data-k="off" class="r"><button type="button">Off high</button></th>
+        <th data-k="pe" class="r"><button type="button">P/E</button></th>
+        <th data-k="y" class="r"><button type="button">Yield</button></th>
+        <th data-k="stance"><button type="button">Stance</button></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="muted" style="font-size:13px">Market cap uses shares outstanding from the quote feed. For Telesat and Hammond Power that figure covers only the listed share class, so true equity value is higher. P/E shows a dash where trailing earnings are negative or nil.</p>
+</section>
+
+<section>
+  <h2>Company profiles</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://investors.tmx.com/English/News--Events/news/news-details/2026/Toronto-Stock-Exchange-Announces-the-2026-TSX30-Recognizing-the-Companies-Scaling-into-Global-Leaders/default.aspx">TMX Group: Toronto Stock Exchange announces the 2026 TSX30</a></li>
+    <li><a href="http://www.kitco.com/news/off-the-wire/2026-11-19/tsx-posts-longest-daily-losing-streak-2024-gold-selloff-deepens">Kitco / Reuters: TSX posts longest losing streak since 2024 as gold selloff deepens (Nov 19)</a></li>
+    <li><a href="https://www.usagold.com/daily-precious-metals-market-report-november-18-2026/">USAGOLD: gold breaks below $3,800 as Fed hike odds lift the dollar (Nov 18)</a></li>
+    <li><a href="https://www.tikr.com/blog/celestica-lost-36-in-a-month-cibc-sees-101-upside-from-here">TIKR: Celestica lost 36% in a month</a></li>
+    <li><a href="https://sec-api.io/insights/hut-8-hut-q3-2026-earnings-949-mw-of-ai-leases-26-6bn-contract-value-and-7-7bn-of-debt-sec-filing-analysis">sec-api: Hut 8 Q3 2026 filing analysis</a></li>
+    <li><a href="https://stocktwits.com/news-articles/markets/equity/hut-stock-extends-losing-streak-to-seven-weeks-despite-friday-rebound-as-texas-ai-data-center-concerns-mount/cNGVsqsR9IZ">Stocktwits: Hut 8 losing streak on Texas data center concerns</a></li>
+    <li><a href="https://www.kitco.com/opinion/investment-trends/2026-03-17/policy-shift-and-us-investment-revive-momentum-trilogy-metals">Kitco: policy shift and U.S. investment revive Trilogy Metals</a></li>
+    <li><a href="https://finviz.com/news/352814/perpetua-resources-announces-first-quarter-2026-financial-results">Perpetua Resources Q1 2026 results</a></li>
+    <li><a href="https://www.webull.com/news/15840489109677056">Hammond Power Solutions slips as Q3 raises capacity questions</a></li>
+    <li><a href="https://www.fool.com/quote/otc/anpmf/">Andean Precious Metals quote and balance sheet summary</a></li>
+    <li><a href="https://kalkine.ca/news/mining/why-americas-gold-and-silver-corporation-usa-stock-is-falling-today">Kalkine: Americas Gold and Silver coverage</a></li>
+  </ul>
+</section>
+</div>
+
+<script>
+const D=[
+{rank:1,t:"CLS",name:"Celestica",sector:"Technology",gain:2590,p:290.26,hi:655.5,lo:241.57,pe:18.13,y:0,mcap:36.60,stance:"Constructive",
+biz:"Electronics manufacturing services. The growth engine is its Connectivity and Cloud Solutions segment, which builds data-center networking switches and compute hardware for hyperscalers, increasingly to its own designs.",
+run:"Celestica became one of the cleanest Canadian ways to own AI infrastructure spending. Earnings re-rated from a low-margin contract manufacturer to a design-led hardware supplier.",
+now:"Shares are 56% off the high and sit in the bottom 12% of their 52-week range. The trigger was a cut to its 2026 free cash flow outlook to about US$460M on inventory and working capital, plus plans for US$1.5B to US$2.0B of capex in 2027. At 18x trailing earnings the valuation is now modest for its growth rate.",
+risk:"Heavy concentration in a few hyperscale customers. A slowdown in AI capex, or a customer moving work in-house, would hit both revenue and the multiple. Higher capex lowers near-term cash returns.",
+watch:"Q4 results on Jan 27, 2027, and whether 2027 revenue guidance justifies the capex step-up."},
+{rank:2,t:"MAU",name:"Montage Gold",sector:"Gold",gain:2502,p:14.73,hi:21.13,lo:7.67,pe:null,y:0,mcap:6.00,stance:"Constructive",
+biz:"Gold developer building the Koné project in Côte d'Ivoire, one of the larger new gold mines under construction in West Africa. Backed by the Lundin Group.",
+run:"The market rewarded a fast move from study to fully funded construction in a strong gold price, along with exploration success around Koné.",
+now:"Down 30% from the high but still mid-range. Developers usually trade at a discount to net asset value until first gold, and that discount narrows as the start-up approaches.",
+risk:"Construction cost and schedule overruns, West African jurisdiction risk, and full exposure to the gold price with no current cash flow to cushion it.",
+watch:"Construction progress reports and any change to the first-gold timeline."},
+{rank:3,t:"TNZ",name:"Tenaz Energy",sector:"Energy",gain:1463,p:44.47,hi:76.7,lo:22.6,pe:40.02,y:0,mcap:1.47,stance:"Neutral",
+biz:"International oil and gas producer. Its transforming deal was the purchase of NAM's offshore Dutch North Sea gas assets, giving it European natural gas exposure alongside a small Canadian base.",
+run:"A small company that bought large, cash-generating assets cheaply from a major exiting the region. Per-share cash flow multiplied.",
+now:"42% off its high. The 40x trailing P/E reflects acquisition accounting and decommissioning charges more than operating cash flow, so P/E is a poor guide here.",
+risk:"European gas prices, a declining asset base that needs reinvestment, and decommissioning liabilities on mature offshore fields.",
+watch:"Production per share, free cash flow and any further acquisitions."},
+{rank:4,t:"VNP",name:"5N Plus",sector:"Materials / Tech",gain:1243,p:33.74,hi:49.97,lo:17.2,pe:35.09,y:0,mcap:3.03,stance:"Neutral",
+biz:"Specialty semiconductor materials: germanium substrates and space solar cells through AZUR SPACE, cadmium telluride for First Solar's thin-film panels, and bismuth-based health and industrial products.",
+run:"Space solar demand from satellite constellations and the critical minerals theme turned a small chemicals company into a growth story with rising margins.",
+now:"33% off the high, mid-range, at 35x trailing earnings. Growth is real, but the multiple already assumes it continues.",
+risk:"Customer concentration with First Solar and satellite builders, germanium supply (China controls much of it), and tariff exposure.",
+watch:"Space solar backlog and capacity expansion timing."},
+{rank:5,t:"ASM",name:"Avino Silver & Gold Mines",sector:"Silver",gain:958,p:5.84,hi:16.11,lo:4.59,pe:14.22,y:0,mcap:0.99,stance:"Cautious",
+biz:"Small Mexican silver, gold and copper producer operating the Avino mine near Durango, with the La Preciosa silver project as its growth asset.",
+run:"High leverage to silver as the metal ran to a record in January 2026.",
+now:"64% off the high, near the bottom of its range. That move tracks silver's own fall of about 60%. The 14x P/E uses earnings from a much higher silver price, so forward earnings will be lower.",
+risk:"Pure silver price sensitivity, small scale, and Mexican permitting and tax policy.",
+watch:"La Preciosa ramp-up and all-in sustaining costs at today's silver price."},
+{rank:6,t:"DSV",name:"Discovery (Discovery Silver)",sector:"Gold",gain:934,p:9.88,hi:13.43,lo:6.75,pe:null,y:0,mcap:8.04,stance:"Neutral",
+biz:"Turned from a silver developer into a gold producer by buying Newmont's Porcupine complex in Timmins, Ontario in 2025. Also holds the Cordero silver project in Mexico.",
+run:"The Porcupine deal brought a large, long-life Canadian gold operation at a price that looked cheap as gold rallied.",
+now:"26% off the high, mid-range, with an $8B market value. The feed shows no trailing EPS, so earnings visibility from the acquired assets is still building.",
+risk:"Integration and cost control at a large older complex, and whether planned brownfield expansions deliver.",
+watch:"First full-year production and cost guidance under its ownership."},
+{rank:7,t:"ABRA",name:"AbraSilver Resource",sector:"Silver",gain:904,p:10.1,hi:19.89,lo:8.02,pe:null,y:0,mcap:1.63,stance:"Cautious",
+biz:"Developer of the Diablillos silver-gold project in Salta, Argentina.",
+run:"Resource growth and a friendlier Argentine investment regime made Diablillos a takeover-style asset in a hot silver market.",
+now:"49% off the high, near the bottom of its range. No revenue, so value is a discounted view of a future mine at a silver price that has fallen sharply.",
+risk:"Financing a mine build in Argentina, policy reversal risk, and the silver price.",
+watch:"Feasibility study economics and construction financing."},
+{rank:8,t:"GMIN",name:"G Mining Ventures",sector:"Gold",gain:853,p:46.88,hi:58.74,lo:30.845,pe:43.95,y:0,mcap:13.88,stance:"Constructive",
+biz:"Gold producer run by a mine-building team. Operates Tocantinzinho in Brazil and is developing Oko West in Guyana.",
+run:"It built Tocantinzinho on time and on budget, then bought Oko West. The market paid up for a team with a proven construction record.",
+now:"Only 20% off the high, the strongest gold name on the list. The 44x trailing P/E is high, but earnings lag as Tocantinzinho reached steady state.",
+risk:"Valuation leaves less room for error, and Oko West is a large build in a new mining jurisdiction.",
+watch:"Oko West construction decision and capital cost."},
+{rank:9,t:"BDT",name:"Bird Construction",sector:"Industrials",gain:738,p:75.24,hi:86.5,lo:25.92,pe:65.41,y:1.16,mcap:4.17,stance:"Neutral",
+biz:"Canadian general contractor across industrial, infrastructure and building projects, with a growing share of recurring maintenance work.",
+run:"Better margins, a record backlog and Canadian infrastructure and defence spending turned a low-multiple contractor into a compounder.",
+now:"Near the top of its range and just 13% off the high. The 65x trailing P/E is far above where contractors normally trade. Pays a monthly dividend (ex-date Nov 30).",
+risk:"Fixed-price contract losses can erase a year's margin. The valuation assumes years of flawless execution.",
+watch:"Backlog conversion and margin on newly won large projects."},
+{rank:10,t:"FDY",name:"Faraday Copper",sector:"Copper",gain:688,p:3.25,hi:6.69,lo:1.9,pe:null,y:0,mcap:0.96,stance:"Cautious",
+biz:"Explorer advancing the Copper Creek project in Arizona.",
+run:"A rising copper price and drilling results in a U.S. jurisdiction favoured by domestic supply policy.",
+now:"51% off the high. With base metals weak this month, exploration-stage copper names have little support.",
+risk:"No production, future dilution to fund studies, and a long road to a mine.",
+watch:"Economic study results and partner or strategic interest."},
+{rank:11,t:"APM",name:"Andean Precious Metals",sector:"Silver",gain:666,p:4.85,hi:12.55,lo:3.79,pe:4.38,y:0,mcap:0.72,stance:"Neutral",
+biz:"Precious metals producer with the San Bartolomé processing operation in Bolivia and the Golden Queen gold mine in California.",
+run:"Cheap acquisition of Golden Queen plus a silver rally lifted cash flow far faster than the share count.",
+now:"61% off the high, near the bottom of its range, at 4.4x trailing earnings. Last reported cash of about US$52M against debt of about US$30M.",
+risk:"Bolivian jurisdiction risk and silver price exposure. The low P/E reflects peak-price earnings.",
+watch:"Golden Queen cost performance and capital return plans."},
+{rank:12,t:"HUT",name:"Hut 8",sector:"Technology",gain:645,p:74.15,hi:194.28,lo:46.99,pe:null,y:0,mcap:8.90,stance:"Cautious",
+biz:"Digital infrastructure: bitcoin mining plus a fast-growing business building and leasing power-dense data centres to AI customers.",
+run:"The pivot from bitcoin miner to AI power landlord, on top of a bitcoin bull market.",
+now:"62% off the high. Q3 2026 filings show about 949 MW of AI leases with about US$26.6B in contract value, but also about US$7.7B of debt. Q3 missed estimates, and permitting concerns at the 1,000 MW Nueces County, Texas site drove a seven-week losing streak.",
+risk:"Execution on a very large build programme, leverage, permitting, and bitcoin prices well below last year.",
+watch:"Nueces County permitting and lease commencement dates."},
+{rank:13,t:"HPS.A",name:"Hammond Power Solutions",sector:"Industrials",gain:625,p:193.23,hi:365.12,lo:150.56,pe:21.61,y:0.63,mcap:1.76,stance:"Constructive",
+biz:"Dry-type transformers and magnetics for utilities, industrial plants and data centres, largely sold into the U.S. Recently bought AEG Power Solutions for about C$365M.",
+run:"Grid and data-centre electrification created a transformer shortage, and Hammond added capacity into it.",
+now:"47% off the high. Q3 raised questions about capacity and demand timing. At 21.6x trailing earnings it trades at a lower multiple than most U.S. electrical equipment peers.",
+risk:"Integration of AEG, tariffs on cross-border trade, and a slower pace of data-centre orders.",
+watch:"Order intake and backlog trend, and AEG synergies."},
+{rank:14,t:"MDA",name:"MDA Space",sector:"Technology",gain:617,p:42,hi:67.9,lo:22.69,pe:50.3,y:0,mcap:6.81,stance:"Neutral",
+biz:"Space technology: satellite systems built on its AURORA digital platform, space robotics including Canadarm3, and Earth observation and geointelligence.",
+run:"Large constellation contracts transformed its backlog and made it a prime satellite builder.",
+now:"38% off the high at 50x trailing earnings. Growth is contracted, but the multiple depends on new wins.",
+risk:"Fixed-price satellite programmes can run over budget, and a handful of large customers dominate backlog.",
+watch:"New constellation awards and AURORA programme margins."},
+{rank:15,t:"ARA",name:"Aclara Resources",sector:"Rare earths",gain:587,p:2.33,hi:5.4,lo:1.85,pe:null,y:0,mcap:0.58,stance:"Cautious",
+biz:"Developer of heavy rare earth projects from ionic clays in Brazil and Chile, with plans for a separation plant in the United States.",
+run:"Western efforts to break China's grip on heavy rare earths made non-Chinese supply strategically valuable.",
+now:"57% off the high, near the bottom of its range. The theme is intact but the company is years from revenue.",
+risk:"Processing technology at scale, financing, and pricing dominated by Chinese supply.",
+watch:"Offtake or government funding agreements."},
+{rank:16,t:"FTG",name:"Firan Technology Group",sector:"Technology",gain:577,p:32.41,hi:36.635,lo:10.8,pe:33.61,y:0,mcap:0.82,stance:"Constructive",
+biz:"Printed circuit boards and cockpit electronics for aerospace and defence customers.",
+run:"Rising defence budgets and a long-cycle aerospace recovery lifted margins at a niche supplier.",
+now:"Near the top of its range and only 12% off the high. One of the few names on the list with momentum through the selloff.",
+risk:"Small and less liquid, and the 34x P/E leaves little cushion if growth slows.",
+watch:"Defence order flow and new plant capacity."},
+{rank:17,t:"TMQ",name:"Trilogy Metals",sector:"Copper",gain:570,p:2.1,hi:9.9,lo:1.84,pe:null,y:0,mcap:0.38,stance:"Cautious",
+biz:"Holds 50% of Ambler Metals with South32, which owns copper-zinc deposits in Alaska's Ambler district. Access depends on the proposed Ambler Road.",
+run:"The U.S. administration reinstated Ambler Road permits and signed a letter of intent to take a 10% stake for about US$17.8M once the road is built.",
+now:"79% off the high and near the low. The spike was driven by policy headlines, and the shares have given back most of it.",
+risk:"The road faces litigation and opposition from environmental groups and Indigenous communities. Mine development is many years away.",
+watch:"Court rulings on the road and federal financing decisions."},
+{rank:18,t:"CEU",name:"CES Energy Solutions",sector:"Energy",gain:570,p:20.62,hi:22,lo:11.5,pe:19.67,y:1.13,mcap:4.35,stance:"Constructive",
+biz:"Drilling fluids and production chemicals for oil and gas producers in the U.S. and Canada. Most revenue comes from recurring production chemistry.",
+run:"Steady market share gains, high cash conversion and buybacks.",
+now:"Just 6% off the high, the strongest on the list. Pays a dividend and buys back stock.",
+risk:"A sharp drop in North American drilling would slow growth. The valuation is fuller than it was.",
+watch:"U.S. rig count and production chemicals growth."},
+{rank:19,t:"ARIS",name:"Aris Mining",sector:"Gold",gain:563,p:19.64,hi:31.47,lo:16.46,pe:8.56,y:0,mcap:4.06,stance:"Constructive",
+biz:"Gold producer in Colombia with the Segovia operations, the Marmato expansion and the Soto Norte project.",
+run:"Production growth at Segovia and Marmato in a strong gold market.",
+now:"38% off the high at 8.6x trailing earnings, among the cheapest producers on the list.",
+risk:"Colombian security and political risk, and the expansion schedule.",
+watch:"Marmato bulk mining ramp-up."},
+{rank:20,t:"IMG",name:"IAMGOLD",sector:"Gold",gain:541,p:24.64,hi:34.09,lo:19.2,pe:null,y:0,mcap:13.96,stance:"Neutral",
+biz:"Gold producer with the Côté Gold mine in Ontario, Westwood in Quebec and Essakane in Burkina Faso.",
+run:"Côté came into production and the company stopped issuing shares, turning a long-time laggard into a cash generator.",
+now:"28% off the high. The feed shows a small trailing loss, likely from accounting items rather than operations. Check the latest quarter before using P/E.",
+risk:"Côté still reaching nameplate throughput, and Burkina Faso jurisdiction risk.",
+watch:"Côté throughput and debt reduction."},
+{rank:21,t:"PPTA",name:"Perpetua Resources",sector:"Gold / Antimony",gain:507,p:23.62,hi:51.1,lo:18.93,pe:null,y:0,mcap:2.95,stance:"Neutral",
+biz:"Developing the Stibnite gold-antimony project in Idaho, the only planned large U.S. source of antimony, a defence-critical mineral.",
+run:"Final permits, U.S. government support and full financing.",
+now:"54% off the high. Reported as fully financed and in construction, aiming for initial production in late 2029. A May 2026 motion for a preliminary injunction against some construction is a legal risk.",
+risk:"Litigation, construction cost inflation and a long time to first revenue.",
+watch:"The injunction ruling and construction milestones."},
+{rank:22,t:"SKE",name:"Skeena Resources",sector:"Gold",gain:492,p:41.58,hi:53,lo:26.64,pe:null,y:0,mcap:5.22,stance:"Constructive",
+biz:"Restarting the Eskay Creek gold-silver mine in British Columbia, a high-grade open pit.",
+run:"Full financing, permits and construction progress on a top-tier Canadian asset.",
+now:"22% off the high, mid-range. A late-stage developer in a safe jurisdiction.",
+risk:"Start-up execution and silver credit exposure.",
+watch:"Commissioning schedule and first-pour timing."},
+{rank:23,t:"LUG",name:"Lundin Gold",sector:"Gold",gain:484,p:93.67,hi:130.98,lo:71.51,pe:14.78,y:1.87,mcap:22.63,stance:"Constructive",
+biz:"Owns Fruta del Norte in Ecuador, one of the highest-grade underground gold mines in the world.",
+run:"Rising grade and throughput, record free cash flow and large dividends.",
+now:"28% off the high at 14.8x trailing earnings with a 1.9% yield. The highest-quality single-asset producer on the list.",
+risk:"Single asset in Ecuador, where politics and security can shift.",
+watch:"Exploration around the mine and dividend policy at lower gold prices."},
+{rank:24,t:"USA",name:"Americas Gold and Silver",sector:"Silver",gain:477,p:3.14,hi:14.14,lo:2.465,pe:null,y:0,mcap:1.07,stance:"Cautious",
+biz:"Silver producer with the Galena Complex in Idaho and the Cosalá operations in Mexico, plus an antimony angle at Galena.",
+run:"New management and investors, a recapitalisation, and the silver rally.",
+now:"78% off the high, near the low. Repeated selloffs through 2026 tied to execution and cost concerns, then silver's collapse.",
+risk:"Operating costs at current silver prices, and possible dilution.",
+watch:"Galena production rates and cost per ounce."},
+{rank:25,t:"TSAT",name:"Telesat",sector:"Telecom",gain:475,p:62.79,hi:85.5,lo:32.72,pe:4.68,y:0,mcap:0.87,stance:"Neutral",
+biz:"Satellite operator with a legacy geostationary business and the Lightspeed low-earth-orbit constellation, financed in part by Canadian government loans.",
+run:"Lightspeed financing removed the existential risk, and the stock was deeply discounted.",
+now:"27% off the high. The 4.7x P/E likely reflects a one-time gain, and the feed's market cap covers only the listed shares.",
+risk:"Building a LEO constellation against Starlink and Amazon, heavy debt, and a shrinking legacy business.",
+watch:"Lightspeed launch schedule and customer contracts."},
+{rank:26,t:"VLE",name:"Valeura Energy",sector:"Energy",gain:471,p:12.95,hi:17.62,lo:7.23,pe:15.82,y:0,mcap:1.38,stance:"Neutral",
+biz:"Offshore oil producer in the Gulf of Thailand with a net cash balance sheet.",
+run:"Bought producing fields cheaply, extended their life and paid down debt to zero.",
+now:"27% off the high, mid-range. Net cash and buybacks give support.",
+risk:"Oil prices, mature field decline, and Thai concession renewals.",
+watch:"Reserve replacement and growth acquisitions."},
+{rank:27,t:"EXE",name:"Extendicare",sector:"Health care",gain:466,p:28.9,hi:39.14,lo:20.23,pe:20.45,y:1.82,mcap:2.75,stance:"Constructive",
+biz:"Canadian senior care: home health care, managed services for other operators, and long-term care homes.",
+run:"Moved to an asset-light model, grew home health volumes and benefited from ageing demographics.",
+now:"26% off the high at 20x trailing earnings, with a monthly dividend. The most defensive name on the list.",
+risk:"Ontario funding decisions and wage costs.",
+watch:"Home health volume growth and government funding rates."},
+{rank:28,t:"K",name:"Kinross Gold",sector:"Gold",gain:452,p:28.39,hi:53.57,lo:24.12,pe:6.97,y:0,mcap:33.44,stance:"Constructive",
+biz:"Senior gold producer with Tasiast in Mauritania, Paracatu in Brazil, U.S. mines, and the Great Bear development in Ontario.",
+run:"Strong cost control, debt repayment and buybacks during the gold rally.",
+now:"47% off the high but only 7x trailing earnings. The quote feed shows no yield, but Kinross does pay a quarterly dividend (last ex-date Nov 19).",
+risk:"Gold price, Mauritania jurisdiction risk and Great Bear capital costs.",
+watch:"Pace of buybacks and Great Bear construction."},
+{rank:29,t:"DPM",name:"DPM Metals",sector:"Gold",gain:449,p:46.76,hi:72.54,lo:37.58,pe:10.02,y:0,mcap:10.26,stance:"Constructive",
+biz:"Formerly Dundee Precious Metals. Operates the Chelopech and Ada Tepe mines in Bulgaria and added the Vares silver-zinc mine in Bosnia through the Adriatic Metals acquisition.",
+run:"Low-cost production, a strong cash position, and growth through Vares.",
+now:"36% off the high at 10x trailing earnings. Pays a quarterly dividend.",
+risk:"Vares ramp-up, Balkan jurisdiction risk, and Ada Tepe nearing end of life.",
+watch:"Vares production rates."},
+{rank:30,t:"HBM",name:"Hudbay Minerals",sector:"Copper",gain:430,p:26.46,hi:44.48,lo:22.38,pe:10.09,y:0.16,mcap:11.75,stance:"Neutral",
+biz:"Copper producer with Constancia in Peru and Snow Lake in Manitoba, and the Copper World project in Arizona with a joint venture partner.",
+run:"Copper prices, gold by-product credits and balance sheet repair.",
+now:"41% off the high at 10x trailing earnings. Base metals fell with miners this month.",
+risk:"Peruvian social and political risk and copper prices.",
+watch:"Copper World financing and construction decision."}
+];
+D.forEach(d=>{d.off=100*(d.p/d.hi-1);d.pos=Math.max(0,Math.min(1,(d.p-d.lo)/(d.hi-d.lo)));});
+
+const fmt=(n,dp=2)=>n.toLocaleString("en-CA",{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const id=t=>"s-"+t.replace(/\./g,"-");
+
+/* chart */
+function chart(){
+  const svg=document.getElementById("ddchart"), cs=getComputedStyle(document.documentElement);
+  const col={Constructive:cs.getPropertyValue("--good"),Neutral:cs.getPropertyValue("--warn"),Cautious:cs.getPropertyValue("--bad")};
+  const muted=cs.getPropertyValue("--muted"), line=cs.getPropertyValue("--line"), fg=cs.getPropertyValue("--fg");
+  const rows=[...D].sort((a,b)=>a.off-b.off);
+  const W=900,L=64,R=50,T=24,rowH=20,H=T+rows.length*rowH+30,max=80;
+  const x=v=>L+(Math.abs(v)/max)*(W-L-R);
+  let s="";
+  for(let v=0;v<=max;v+=20){s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T-6}" y2="${H-26}" stroke="${line}" stroke-width="1"/><text x="${x(v)}" y="${H-10}" font-size="11" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono,monospace">-${v}%</text>`;}
+  rows.forEach((d,i)=>{const y=T+i*rowH;
+    s+=`<text x="${L-8}" y="${y+13}" font-size="11.5" text-anchor="end" fill="${fg}" font-family="JetBrains Mono,monospace">${d.t}</text>`;
+    s+=`<rect x="${L}" y="${y+3}" width="${x(d.off)-L}" height="13" rx="2" fill="${col[d.stance]}"><title>${d.name}: ${fmt(d.off,1)}%</title></rect>`;
+    s+=`<text x="${x(d.off)+6}" y="${y+13}" font-size="11" fill="${muted}" font-family="JetBrains Mono,monospace">${fmt(d.off,0)}%</text>`;});
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=s;
+}
+
+/* table */
+let sortK="rank",sortDir=1,sector="All";
+const sectors=["All",...new Set(D.map(d=>d.sector.split(" / ")[0]))];
+function filters(){
+  const box=document.getElementById("filters");
+  box.innerHTML=sectors.map(s=>`<button type="button" id="f-${s.replace(/\W/g,"")}" aria-pressed="${s===sector}">${esc(s)}</button>`).join("");
+  box.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{sector=sectors[i];filters();table();});
+}
+function table(){
+  const rows=D.filter(d=>sector==="All"||d.sector.split(" / ")[0]===sector).sort((a,b)=>{
+    let av=a[sortK],bv=b[sortK]; if(av==null)av=-1e9; if(bv==null)bv=-1e9;
+    return (typeof av==="string"?av.localeCompare(bv):av-bv)*sortDir;});
+  document.querySelector("#tbl tbody").innerHTML=rows.map(d=>`<tr>
+    <td class="r num">${d.rank}</td><td class="mono"><a href="#${id(d.t)}">${d.t}</a></td><td>${esc(d.name)}</td><td>${esc(d.sector)}</td>
+    <td class="r num">${fmt(d.gain,0)}%</td><td class="r num">${fmt(d.p)}</td><td class="r num">${fmt(d.mcap,2)}B</td>
+    <td class="r num neg">${fmt(d.off,1)}%</td><td class="r num">${d.pe?fmt(d.pe,1)+"x":"&ndash;"}</td>
+    <td class="r num">${d.y?fmt(d.y,2)+"%":"&ndash;"}</td><td><span class="pill s-${d.stance}">${d.stance}</span></td></tr>`).join("");
+  document.querySelectorAll("#tbl th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sortK?(sortDir>0?"ascending":"descending"):"none"));
+}
+document.querySelectorAll("#tbl th").forEach(th=>th.querySelector("button").onclick=()=>{
+  const k=th.dataset.k; if(k===sortK)sortDir*=-1; else{sortK=k;sortDir=1;} table();});
+
+/* cards */
+function cards(){
+  document.getElementById("cards").innerHTML=D.map(d=>`<article class="card" id="${id(d.t)}">
+    <div class="card-head"><div class="card-title"><span class="rank">TSX30 rank ${d.rank} &middot; TSX: ${d.t} &middot; ${esc(d.sector)}</span><h3>${esc(d.name)}</h3></div>
+    <span class="pill s-${d.stance}">${d.stance}</span></div>
+    <div class="stats">
+      <div class="stat"><span class="k">3-yr gain</span><span class="v">${fmt(d.gain,0)}%</span></div>
+      <div class="stat"><span class="k">Price</span><span class="v">$${fmt(d.p)}</span></div>
+      <div class="stat"><span class="k">Mkt cap</span><span class="v">$${fmt(d.mcap,2)}B</span></div>
+      <div class="stat"><span class="k">Off high</span><span class="v neg">${fmt(d.off,1)}%</span></div>
+      <div class="stat"><span class="k">Trailing P/E</span><span class="v">${d.pe?fmt(d.pe,1)+"x":"n/m"}</span></div>
+      <div class="stat"><span class="k">Yield</span><span class="v">${d.y?fmt(d.y,2)+"%":"&ndash;"}</span></div>
+    </div>
+    <div class="range" aria-label="52-week range"><div class="bar"><div class="fill" style="width:${d.pos*100}%"></div><div class="dot" style="left:${d.pos*100}%"></div></div>
+      <div class="ends"><span>52w low $${fmt(d.lo)}</span><span>52w high $${fmt(d.hi)}</span></div></div>
+    <div class="body">
+      <div><h4>Business</h4><p>${esc(d.biz)}</p></div>
+      <div><h4>What drove the run</h4><p>${esc(d.run)}</p></div>
+      <div><h4>Where it stands now</h4><p>${esc(d.now)}</p></div>
+      <div><h4>Key risks</h4><p>${esc(d.risk)}</p></div>
+    </div>
+    <p class="watch"><b>What to watch:</b> ${esc(d.watch)}</p>
+  </article>`).join("");
+}
+filters();table();cards();chart();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",chart);
+new MutationObserver(chart).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+</script>
