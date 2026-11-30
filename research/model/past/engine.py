@@ -10,6 +10,7 @@ Each company entry is a dict. Valuation kinds:
   deal : pending cash takeover: px (deal price), bear (standalone value)
   nr   : not rated (reason in notes)
   acq  : acquired (no rating)
+  failed: delisted after insolvency (no rating)
 All values convert to the quote currency (cur) for comparison with the price.
 """
 import json
@@ -76,9 +77,9 @@ def build(entries):
     for e in entries:
         q = e.get("q", {}); v = e["val"]; cur = q.get("cur", "CAD")
         r = dict(e); r.pop("val")
-        if v["kind"] in ("nr", "acq"):
-            r.update(tgt=None, bull=None, bear=None, up=None, rating=("Acquired" if v["kind"] == "acq" else "Not rated"),
-                     method=v.get("notes", []), primary=("Acquired" if v["kind"] == "acq" else "Not rated"))
+        if v["kind"] in ("nr", "acq", "failed"):
+            lab = {"acq": "Acquired", "nr": "Not rated", "failed": "Delisted"}[v["kind"]]
+            r.update(tgt=None, bull=None, bear=None, up=None, rating=lab, method=v.get("notes", []), primary=lab)
         else:
             o, lines = value(v, cur)
             up = o["base"] / q["p"] - 1

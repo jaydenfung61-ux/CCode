@@ -1,0 +1,207 @@
+{
+"BLDP": {
+"sym": "BLDP.TO",
+"uuid": "33291320-0388-4302-0590-3395af451901",
+"cur": "CAD",
+"p": 1.59,
+"hi": 9.08,
+"lo": 1.35,
+"pe": null,
+"eps": -0.38,
+"y": 0.0,
+"sh": 351.65
+},
+"CIA": {
+"sym": "CIA.TO",
+"uuid": "07382303-0530-4712-03a4-239c49435a15",
+"cur": "CAD",
+"p": 1.69,
+"hi": 6.14,
+"lo": 1.49,
+"pe": null,
+"eps": 0.01,
+"y": 2.6,
+"sh": 560.05
+},
+"GSY": {
+"sym": "GSY.TO",
+"uuid": "ad8f300b-1f7a-4d82-0d32-56009e6d0383",
+"cur": "CAD",
+"p": 37.54,
+"hi": 140.12,
+"lo": 27.6,
+"pe": null,
+"eps": -24.02,
+"y": 0.0,
+"sh": 16.04
+},
+"WDO": {
+"sym": "WDO.TO",
+"uuid": "c48d0429-17b5-4422-0d92-212fae5d1923",
+"cur": "CAD",
+"p": 26.55,
+"hi": 37.22,
+"lo": 20.49,
+"pe": 8.52,
+"eps": 2.9,
+"y": 0.12,
+"sh": 143.75
+},
+"ECO": {
+"sym": "ECO.TO",
+"uuid": "79070353-234e-4932-04ca-37a019a40c3b",
+"cur": "CAD",
+"p": 1.61,
+"hi": 4.47,
+"lo": 1.26,
+"pe": null,
+"eps": -0.028,
+"y": 0.0,
+"sh": 58.72
+},
+"IVN": {
+"sym": "IVN.TO",
+"uuid": "21682a39-7a01-4162-0813-51a151580162",
+"cur": "CAD",
+"p": 6.66,
+"hi": 20.34,
+"lo": 5.77,
+"pe": 39.19,
+"eps": 0.16,
+"y": 0.0,
+"sh": 1426.46
+},
+"REAL": {
+"sym": "REAL.TO",
+"uuid": "453a0481-27b2-4522-0928-1ba350595229",
+"cur": "CAD",
+"p": 2.95,
+"hi": 7.51,
+"lo": 2.64,
+"pe": null,
+"eps": -0.375,
+"y": 0.0,
+"sh": 74.29
+},
+"ACQ": {
+"sym": "ACQ.TO",
+"uuid": "1b130156-003a-4b52-0f0d-1d95555f205c",
+"cur": "CAD",
+"p": 28.65,
+"hi": 30.35,
+"lo": 14.0,
+"pe": 18.21,
+"eps": 1.45,
+"y": 0.0,
+"sh": 22.99
+},
+"NB": {
+"sym": "NB",
+"uuid": "05341c42-1f3d-4512-0948-4298ae692419",
+"cur": "USD",
+"p": 2.41,
+"hi": 8.18,
+"lo": 2.16,
+"pe": null,
+"eps": 0.13,
+"y": 0.0,
+"sh": 146.47,
+"note": "Now trades on Nasdaq as NB (US dollars); only Nasdaq history from August 2023 is used."
+},
+"CJT": {
+"sym": "CJT.TO",
+"uuid": "03511d01-1260-4372-0be1-058e0f6b0e70",
+"cur": "CAD",
+"p": 109.85,
+"hi": 112.71,
+"lo": 74.87,
+"pe": 32.89,
+"eps": 3.36,
+"y": 1.39,
+"sh": 14.8
+},
+"TCS": {
+"sym": "TCS.TO",
+"uuid": "224e7603-1108-4272-0520-389b7b651271",
+"cur": "CAD",
+"p": 36.49,
+"hi": 39.71,
+"lo": 22.51,
+"pe": 81.02,
+"eps": 0.43,
+"y": 1.03,
+"sh": 14.42
+},
+"PBL": {
+"sym": "PBL.TO",
+"uuid": "46012055-8a95-4602-00db-008ca8501d0a",
+"cur": "CAD",
+"p": 15.21,
+"hi": 20.88,
+"lo": 14.54,
+"pe": null,
+"eps": -1.66,
+"y": 1.32,
+"sh": 26.99
+},
+"ERO": {
+"sym": "ERO.TO",
+"uuid": "22141229-1f3b-4222-0a41-2c851f5a0420",
+"cur": "CAD",
+"p": 31.16,
+"hi": 56.62,
+"lo": 29.28,
+"pe": 6.05,
+"eps": 5.25,
+"y": 0.0,
+"sh": 104.42
+},
+"SIL": {
+"status": "acquired",
+"by": "Coeur Mining",
+"closed": "2025-02",
+"terms": "1.6022 Coeur shares per SilverCrest share"
+},
+"MOZ": {
+"status": "acquired",
+"by": "Calibre Mining, then Equinox Gold",
+"closed": "2024-01",
+"terms": "0.6164 Calibre shares per Marathon share; Calibre later became 0.35 Equinox shares"
+},
+"VGCX": {
+"status": "failed",
+"by": "Court-appointed receiver (PwC)",
+"closed": "2024-08",
+"terms": "Receivership after the Eagle mine heap leach failure; equity value likely lost"
+},
+"GDI": {
+"status": "acquired",
+"by": "Birch Hill Equity Partners and Claude Bigras",
+"closed": "2026-03-02",
+"terms": "C$36.60 cash per share"
+},
+"FOOD": {
+"status": "failed",
+"by": "Fresh Prep (asset purchase in creditor protection)",
+"closed": "2026-11",
+"terms": "Court-approved sale of the business; equity value likely lost"
+},
+"CMMC": {
+"status": "acquired",
+"by": "Hudbay Minerals",
+"closed": "2023-06",
+"terms": "0.381 Hudbay shares per Copper Mountain share"
+},
+"ABST": {
+"status": "acquired",
+"by": "Crosspoint Capital Partners",
+"closed": "2023-07",
+"terms": "US$11.50 cash per share"
+},
+"CDAY": {
+"status": "acquired",
+"by": "Thoma Bravo (as Dayforce)",
+"closed": "2026-02-04",
+"terms": "Renamed Dayforce in 2024; US$70.00 cash per share"
+}
+}

@@ -981,7 +981,7 @@ function openPast(t,scroll){
   const list=a=>`<ul>${(a||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   const rel=c.rel||{}, since=rel.price&&q.p?q.p/rel.price-1:null, vsPk=rel.price&&rel.peak?rel.price/rel.peak-1:null;
   const appear=(c.appear||[]).sort((a,b)=>b[0]-a[0]).map(a=>`${a[0]} (rank ${a[1]}${a[2]==null?"":", "+fmt(a[2],0)+"%"})`).join(" &middot; ");
-  const acq=c.rating==="Acquired";
+  const acq=c.rating==="Acquired"||c.rating==="Delisted";
   el.innerHTML=`
   <div class="rp-head"><div><span class="rank">TSX30 ${appear} &middot; ${esc(c.sector)}${q.sym?" &middot; "+esc(q.sym):""}</span><h2>${esc(c.name)}</h2></div>
     <div class="rp-badges">${pill(c.rating)}${c.conf==="Low"?'<span class="tag">Low confidence</span>':""}</div></div>
