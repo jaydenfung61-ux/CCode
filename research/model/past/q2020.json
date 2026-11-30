@@ -1,0 +1,186 @@
+{
+"CRON": {
+"sym": "CRON.TO",
+"uuid": "758b5216-0b36-4552-0ee2-0d0a096e0e53",
+"cur": "CAD",
+"p": 4.67,
+"hi": 5.47,
+"lo": 3.275,
+"pe": 19.83,
+"eps": 0.228,
+"y": 0.0,
+"sh": 366.47
+},
+"ITH": {
+"sym": "ITH.TO",
+"uuid": "15424217-1838-4562-0680-548b3b461861",
+"cur": "CAD",
+"p": 1.91,
+"hi": 4.94,
+"lo": 1.51,
+"pe": null,
+"eps": -0.027,
+"y": 0.0,
+"sh": 261.95
+},
+"VFF": {
+"sym": "VFF",
+"uuid": "0b425125-1fb8-4b02-0e44-188b716e0405",
+"cur": "USD",
+"p": 2.42,
+"hi": 4.99,
+"lo": 1.805,
+"pe": 12.17,
+"eps": 0.18,
+"y": 0.0,
+"sh": 122.32,
+"note": "Now trades only on Nasdaq (VFF, US dollars); release-day price and peak are from the Nasdaq listing."
+},
+"ENGH": {
+"sym": "ENGH.TO",
+"uuid": "4e141831-2f30-4e72-0d57-119ca46d0576",
+"cur": "CAD",
+"p": 17.48,
+"hi": 21.81,
+"lo": 14.8,
+"pe": 13.23,
+"eps": 1.29,
+"y": 7.26,
+"sh": 53.9
+},
+"AUP": {
+"sym": "AUPH",
+"uuid": "4d34129a-2e5e-4d62-0e38-428d6e4e3369",
+"cur": "USD",
+"p": 14.75,
+"hi": 19.25,
+"lo": 13.52,
+"pe": 6.5,
+"eps": 2.28,
+"y": 0.0,
+"sh": 134.0,
+"note": "Now trades only on Nasdaq (AUPH, US dollars); release-day price and peak are from the Nasdaq listing."
+},
+"WEED": {
+"sym": "WEED.TO",
+"uuid": "0b483e00-1e67-4b32-0ea4-9b98446e2a35",
+"cur": "CAD",
+"p": 0.67,
+"hi": 3.28,
+"lo": 0.585,
+"pe": null,
+"eps": -0.81,
+"y": 0.0,
+"sh": 423.35,
+"note": "Prices reflect the 2023 one-for-ten share consolidation."
+},
+"WPM": {
+"sym": "WPM.TO",
+"uuid": "551f9560-063d-4582-0e89-ab8d380e0888",
+"cur": "CAD",
+"p": 185.71,
+"hi": 226.68,
+"lo": 142.23,
+"pe": 26.67,
+"eps": 6.53,
+"y": 0.6,
+"sh": 454.19
+},
+"SII": {
+"sym": "SII.TO",
+"uuid": "202b7b36-036e-4042-0b30-5d90995b0341",
+"cur": "CAD",
+"p": 147.24,
+"hi": 230.43,
+"lo": 123.92,
+"pe": 31.06,
+"eps": 4.53,
+"y": 1.9,
+"sh": 25.7
+},
+"KXS": {
+"sym": "KXS.TO",
+"uuid": "1a0b542c-0f40-4a92-06ff-090877669f9e",
+"cur": "CAD",
+"p": 235.19,
+"hi": 234.37,
+"lo": 117.22,
+"pe": 51.4,
+"eps": 4.54,
+"y": 0.0,
+"sh": 27.07
+},
+"CSU": {
+"sym": "CSU.TO",
+"uuid": "9c9b034f-0e9d-4c62-0552-5a0d24450563",
+"cur": "CAD",
+"p": 3070.25,
+"hi": 3565.0,
+"lo": 2196.0,
+"pe": 47.6,
+"eps": 64.53,
+"y": 0.19,
+"sh": 21.19
+},
+"SSRM": {
+"sym": "SSRM.TO",
+"uuid": "1b321951-500d-4b92-08b7-c09b70580b96",
+"cur": "CAD",
+"p": 35.75,
+"hi": 54.5,
+"lo": 28.63,
+"pe": 8.68,
+"eps": 3.83,
+"y": 0.48,
+"sh": 199.56
+},
+"RPI.UN": {
+"sym": "RIC.TO",
+"uuid": "2b393a39-1a57-4b92-06bf-063f4b461b9e",
+"cur": "CAD",
+"p": 30.0,
+"hi": 33.0,
+"lo": 26.53,
+"pe": 11.14,
+"eps": 2.56,
+"y": 4.63,
+"sh": 10.65,
+"note": "Converted from an income fund to a corporation in December 2025; now trades as Richards Group (RIC). History starts December 2025."
+},
+"KL": {
+"status": "acquired",
+"by": "Agnico Eagle Mines",
+"closed": "2022-02-08",
+"terms": "0.7935 Agnico Eagle shares per Kirkland Lake share"
+},
+"ASR": {
+"status": "acquired",
+"by": "SSR Mining",
+"closed": "2020-09-16",
+"terms": "0.3246 SSR Mining shares per Alacer share"
+},
+"TGZ": {
+"status": "acquired",
+"by": "Endeavour Mining",
+"closed": "2021-02-10",
+"terms": "0.470 Endeavour shares per Teranga share"
+},
+"NEPT": {
+"status": "failed",
+"by": "Delisted",
+"closed": "2024-05-06",
+"terms": "Delisted from Nasdaq in May 2024 for failing equity and price rules"
+},
+"SSL": {
+"status": "acquired",
+"by": "Royal Gold",
+"closed": "2025-10-20",
+"terms": "0.0625 Royal Gold shares per Sandstorm share"
+},
+"YRI": {
+"status": "acquired",
+"by": "Pan American Silver and Agnico Eagle",
+"closed": "2023-03-31",
+"terms": "US$1.0406 cash plus 0.0376 Agnico Eagle and 0.1598 Pan American shares"
+}
+}
