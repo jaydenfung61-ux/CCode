@@ -1,0 +1,162 @@
+{
+"AC": {
+"sym": "AC.TO",
+"uuid": "710a5517-0d51-4112-0a9d-3388884a191c",
+"cur": "CAD",
+"p": 21.61,
+"hi": 31.45,
+"lo": 16.45,
+"pe": 21.03,
+"eps": 1.05,
+"y": 0.0,
+"sh": 252.75
+},
+"NOA": {
+"sym": "NOA.TO",
+"uuid": "22240b5a-1b1b-4242-081d-18a19f58114c",
+"cur": "CAD",
+"p": 13.12,
+"hi": 23.49,
+"lo": 11.63,
+"pe": null,
+"eps": -0.27,
+"y": 3.66,
+"sh": 27.44
+},
+"LIF": {
+"sym": "LIF.TO",
+"uuid": "1d07760b-0186-4d02-0150-779189510501",
+"cur": "CAD",
+"p": 20.76,
+"hi": 31.97,
+"lo": 19.43,
+"pe": 16.92,
+"eps": 1.18,
+"y": 6.26,
+"sh": 64.0
+},
+"APY": {
+"sym": "ECOR.TO",
+"uuid": "aa545447-025c-4a92-0825-35915c380294",
+"cur": "CAD",
+"p": 2.515,
+"hi": 3.4,
+"lo": 1.85,
+"pe": null,
+"eps": 0.0,
+"y": 0.0,
+"sh": 249.68,
+"note": "Anglo Pacific was renamed Ecora Resources, then Ecora Royalties (ECOR); primary listing is London."
+},
+"GCM": {
+"sym": "ARIS.TO",
+"uuid": "2919136b-114b-4962-0448-c19b0c641469",
+"cur": "CAD",
+"p": 19.64,
+"hi": 31.47,
+"lo": 16.46,
+"pe": 8.56,
+"eps": 2.14,
+"y": 0.0,
+"sh": 206.7,
+"note": "Gran Colombia was renamed GCM Mining and, after buying Aris Gold in 2022, Aris Mining (ARIS). Holders kept their shares."
+},
+"RVX": {
+"sym": "RVX.TO",
+"uuid": "1e136707-13a8-4e72-0bb1-c38e996b0b70",
+"cur": "CAD",
+"p": 0.075,
+"hi": 0.15,
+"lo": 0.06,
+"pe": null,
+"eps": -0.027,
+"y": 0.0,
+"sh": 344.29
+},
+"TC": {
+"sym": "TC.TO",
+"uuid": "530c8c53-2da2-4392-0be9-0198143b0e98",
+"cur": "CAD",
+"p": 21.06,
+"hi": 34.75,
+"lo": 12.0,
+"pe": null,
+"eps": -9.03,
+"y": 0.0,
+"sh": 11.22
+},
+"CAE": {
+"sym": "CAE.TO",
+"uuid": "41121c52-7790-4182-05cb-27bd1a551c8a",
+"cur": "CAD",
+"p": 39.94,
+"hi": 47.65,
+"lo": 31.42,
+"pe": 32.48,
+"eps": 1.21,
+"y": 0.0,
+"sh": 319.34
+},
+"DOO": {
+"sym": "DOO.TO",
+"uuid": "64171729-3540-4432-02fa-249421e20f3b",
+"cur": "CAD",
+"p": 87.92,
+"hi": 112.26,
+"lo": 67.11,
+"pe": 51.45,
+"eps": 1.71,
+"y": 1.14,
+"sh": 73.0,
+"note": "Share count includes multiple voting shares (about 73M in total; the feed shows only subordinate voting shares)."
+},
+"BYD": {
+"sym": "BYD.TO",
+"uuid": "024a332e-660c-4292-0543-078b41651492",
+"cur": "CAD",
+"p": 110.47,
+"hi": 248.23,
+"lo": 96.12,
+"pe": null,
+"eps": 0.48,
+"y": 0.58,
+"sh": 27.67,
+"note": "Now Boyd Group Services, also listed on the NYSE (BGSI); reports in U.S. dollars."
+},
+"APHA": {
+"status": "acquired",
+"by": "Tilray",
+"closed": "2021-05-03",
+"terms": "0.8381 Tilray shares per Aphria share"
+},
+"PDL": {
+"status": "acquired",
+"by": "Impala Platinum",
+"closed": "2019-12",
+"terms": "C$19.74 cash per share"
+},
+"TH": {
+"status": "acquired",
+"by": "Future Pak (CB Biotechnology)",
+"closed": "2025-09-25",
+"terms": "US$3.01 cash plus a CVR worth up to US$1.19"
+},
+"SMU.UN": {
+"status": "acquired",
+"by": "GIC and Dream Industrial REIT",
+"closed": "2023-02",
+"terms": "C$23.50 cash per unit"
+},
+"GC": {
+"status": "acquired",
+"by": "Apollo Global Management funds",
+"closed": "2021-08",
+"terms": "C$45.00 cash per share"
+},
+"PLC": {
+"status": "acquired",
+"by": "Viridian (Homesteaders Life and Birch Hill)",
+"closed": "2024-08-09",
+"terms": "C$26.50 cash per share"
+}
+}
