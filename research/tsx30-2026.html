@@ -87,6 +87,56 @@ td a{text-decoration:none;font-weight:600}
 .panel{display:flex;flex-direction:column;gap:44px}
 .panel[hidden]{display:none}
 td.note{white-space:normal;min-width:320px;max-width:520px;font-size:13px;color:var(--muted)}
+.r-Buy{background:var(--good-soft);color:var(--good)}
+.r-Hold{background:var(--warn-soft);color:var(--warn)}
+.r-Sell{background:var(--bad-soft);color:var(--bad)}
+.r-Not{background:var(--track);color:var(--muted)}
+.tag{display:inline-block;font:600 11px var(--f-body);padding:2px 8px;border-radius:4px;border:1px solid var(--line);color:var(--muted)}
+.small{font-size:13.5px}
+.picker-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.pick{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pick select{font:500 15px var(--f-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:min(320px,100%);text-transform:none;letter-spacing:0}
+.pick select:focus-visible,.chips button:focus-visible,.rp-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 12px var(--f-mono);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 8px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chips button i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.chips button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.rp{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:28px;scroll-margin-top:16px}
+.rp-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start}
+.rp-head h2{font-size:clamp(24px,4vw,34px)}
+.rp-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rp-badges .pill{font-size:14px;padding:4px 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px 18px;border-block:1px solid var(--line);padding-block:14px}
+.kpis div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpis .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.kpis .v{font-family:var(--f-mono);font-size:16px;font-variant-numeric:tabular-nums}
+.rp figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.rp figure svg{width:100%;height:auto;display:block}
+.rp figcaption{font-size:12.5px;color:var(--muted)}
+.rp-sec{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start}
+.rp-sec .n{font:700 13px var(--f-mono);color:var(--accent);padding-top:3px}
+.rp-sec h3{font-size:18px;margin-bottom:8px}
+.rp-sec .c{display:flex;flex-direction:column;gap:10px;min-width:0}
+.rp-sec ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.rp-sec p{font-size:15px}
+.fc{min-width:620px}
+.fc td{white-space:normal}
+.fc td:first-child{font-weight:600}
+table.plain{min-width:0}
+.note-line{font-size:13px;color:var(--muted)}
+.scen svg{width:100%;height:auto;display:block;max-width:760px}
+.rating-box{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;background:var(--accent-soft);border-radius:8px;padding:14px 16px}
+.rating-box .pill{font-size:15px;padding:5px 16px}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px 28px;border-top:1px solid var(--line);padding-top:20px}
+.extra h4{margin:0 0 6px;font:600 12px var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
+.extra p{font-size:14.5px}
+.rp-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rp-nav button{font:600 14px var(--f-body);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
+.peer-tables{display:flex;flex-direction:column;gap:36px}
+.peer-tables section p{max-width:80ch}
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px 32px}
+.method-grid > div{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (max-width:520px){.rp-sec{grid-template-columns:1fr}.rp-sec .n{padding-top:0}}
 .cards{display:flex;flex-direction:column;gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
 .card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -115,18 +165,20 @@ td.note{white-space:normal;min-width:320px;max-width:520px;font-size:13px;color:
 <header>
   <span class="eyebrow">Equity research &middot; Toronto Stock Exchange</span>
   <h1>TSX30 2026: all thirty names, five months later</h1>
-  <p>The 2026 TSX30 ranks the thirty TSX companies with the best three-year dividend-adjusted share price gains to June 30, 2026. The list averaged 785%, the best since the program began in 2019, and 18 of the 30 are miners. This book profiles every name and asks the question that matters now: what is left after the run, given where the shares trade today.</p>
+  <p>The 2026 TSX30 ranks the thirty TSX companies with the best three-year dividend-adjusted share price gains to June 30, 2026. The list averaged 785%, the best since the program began in 2019, and 18 of the 30 are miners. This book gives every name a full research report: business, thesis, financials, forecasts, valuation, catalysts, risks and a rating with a price target.</p>
   <div class="meta">
     <span>Publication baseline: TSX close, Sep 9, 2026</span>
     <span>Prices: TSX close, Nov 27, 2026 (CAD)</span>
     <span>Market data: Questrade quotes</span>
     <span>Prepared Nov 29, 2026</span>
   </div>
-  <p class="disclaimer">This is research for discussion, not personalized investment advice. Stances are relative views based on public information, trailing figures and the current setup. They are not price targets. Trailing P/E and EPS come from the quote feed and can be distorted by impairments or one-time gains, which are flagged where they matter. Check filings before acting.</p>
+  <p class="disclaimer">This is research for discussion, not personalized investment advice. Price targets come from a simple model with stated assumptions, built from Q3 2026 company releases and the Questrade quote feed. Consensus estimates and multi-year financial statements were not available in this session, so every forecast is a standalone estimate. The Peer valuation tab lists every assumption. Check filings before acting.</p>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="Report views">
-  <a role="tab" id="tab-today" href="#today" aria-controls="today" aria-selected="true">Today<span>Nov 27 prices</span></a>
+  <a role="tab" id="tab-today" href="#today" aria-controls="today" aria-selected="true">Overview<span>Nov 27 prices</span></a>
+  <a role="tab" id="tab-reports" href="#reports" aria-controls="reports" aria-selected="false">Company reports<span>30 full reports</span></a>
+  <a role="tab" id="tab-peers" href="#peers" aria-controls="peers" aria-selected="false">Peer valuation<span>By sector</span></a>
   <a role="tab" id="tab-pub" href="#at-publication" aria-controls="at-publication" aria-selected="false">At publication<span>Sep 9 baseline</span></a>
 </nav>
 
@@ -154,7 +206,7 @@ td.note{white-space:normal;min-width:320px;max-width:520px;font-size:13px;color:
 
 <section>
   <h2>Distance from 52-week high</h2>
-  <p class="muted">Each bar is the Nov 27 close versus the 52-week high. Colour shows the stance in this book.</p>
+  <p class="muted">Each bar is the Nov 27 close versus the 52-week high. Colour shows the rating in this book.</p>
   <div class="chartbox"><svg id="ddchart" role="img" aria-label="Bar chart of each stock's percentage below its 52-week high"></svg></div>
 </section>
 
@@ -174,7 +226,9 @@ td.note{white-space:normal;min-width:320px;max-width:520px;font-size:13px;color:
         <th data-k="off" class="r"><button type="button">Off high</button></th>
         <th data-k="pe" class="r"><button type="button">P/E</button></th>
         <th data-k="y" class="r"><button type="button">Yield</button></th>
-        <th data-k="stance"><button type="button">Stance</button></th>
+        <th data-k="tgt" class="r"><button type="button">Target</button></th>
+        <th data-k="upp" class="r"><button type="button">Upside</button></th>
+        <th data-k="rating"><button type="button">Rating</button></th>
       </tr></thead>
       <tbody></tbody>
     </table>
@@ -182,11 +236,44 @@ td.note{white-space:normal;min-width:320px;max-width:520px;font-size:13px;color:
   <p class="muted" style="font-size:13px">Market cap uses shares outstanding from the quote feed. For Telesat and Hammond Power that figure covers only the listed share class, so true equity value is higher. P/E shows a dash where trailing earnings are negative or nil.</p>
 </section>
 
-<section>
-  <h2>Company profiles</h2>
-  <div class="cards" id="cards"></div>
-</section>
+<p class="muted">Select any ticker to open its full report.</p>
 
+</div>
+
+<div class="panel" id="reports" role="tabpanel" aria-labelledby="tab-reports" hidden>
+<section>
+  <div class="picker-head"><h2>Company reports</h2>
+    <label class="pick"><span>Company</span><select id="rp-select" aria-label="Choose a company"></select></label></div>
+  <div class="chips" id="rp-chips" role="group" aria-label="Choose a company by ticker"></div>
+</section>
+<article id="rp" class="rp" aria-live="polite"><p class="muted">Loading reports.</p></article>
+</div>
+
+<div class="panel" id="peers" role="tabpanel" aria-labelledby="tab-peers" hidden>
+<section>
+  <h2>Peer valuation</h2>
+  <p>Each sector table compares price, model target and the valuation method used. Upside is the base-case target against the Nov 27 close. Ratings: Buy above +15%, Sell below -15%, Hold in between.</p>
+  <div class="tiles" id="rating-tiles"></div>
+</section>
+<div id="peer-tables" class="peer-tables"></div>
+<section id="method">
+  <h2>Methodology and assumptions</h2>
+  <div class="method-grid">
+    <div><h3>Price decks</h3><div class="tablebox"><table class="plain" id="deck-table"></table></div>
+      <p class="muted small">Trailing realized prices assumed for earnings adjustments: gold US$4,150, silver US$60, copper US$5.40/lb, Brent US$97. FX 1.43 CAD per USD, from Celestica's NYSE and TSX closes on Nov 27.</p></div>
+    <div><h3>How targets are built</h3><ul class="takeaways small">
+      <li><b>Gold and silver producers:</b> average of (a) 2027E EPS times a target P/E and (b) sustaining free cash flow (production times price less AISC, after tax) divided by a target yield, plus net cash. Yields: 6% for top-tier assets, 7.5% standard, 10-12% for higher-risk countries.</li>
+      <li><b>Developers and explorers:</b> the company's own study NPV, re-priced to the deck, times a risk factor for stage (0.25 early study to 0.85 near production), plus cash, less debt.</li>
+      <li><b>Industrials, technology and energy:</b> EV/EBITDA, P/E, P/AFFO or EV/cash flow on 2027E, using company guidance where it exists.</li>
+      <li><b>Scenarios:</b> bull and bear rerun the same model on the bull and bear decks, or on stated alternative multiples and estimates.</li></ul></div>
+    <div><h3>Known limits</h3><ul class="takeaways small">
+      <li>Multi-year financial statements were not retrieved. Financial analysis uses the latest reported quarter, year-to-date figures and guidance.</li>
+      <li>Consensus estimates were not available, so forecasts are not compared with the street.</li>
+      <li>Insider ownership and executive pay were not reviewed for any company.</li>
+      <li>Where a figure was not found (net debt, cash, AISC), the report says so and states the assumption used. Reports marked low confidence rely most on assumptions.</li>
+      <li>Telesat is not rated because its full share count and net debt could not be confirmed.</li></ul></div>
+  </div>
+</section>
 </div>
 
 <div class="panel" id="at-publication" role="tabpanel" aria-labelledby="tab-pub" hidden>
@@ -218,7 +305,7 @@ td.note{white-space:normal;min-width:320px;max-width:520px;font-size:13px;color:
 
 <section>
   <h2>Publication-day table</h2>
-  <p class="muted">Every name priced at the Sep 9 close, the day TMX announced the list, against the Nov 27 close. Select a column heading to sort. Select a ticker to open its full profile on the Today tab.</p>
+  <p class="muted">Every name priced at the Sep 9 close, the day TMX announced the list, against the Nov 27 close. Select a column heading to sort. Select a ticker to open its full report.</p>
   <div class="tablebox">
     <table id="pubtbl">
       <thead><tr>
@@ -257,6 +344,39 @@ td.note{white-space:normal;min-width:320px;max-width:520px;font-size:13px;color:
     <li><a href="https://www.webull.com/news/15840489109677056">Hammond Power Solutions slips as Q3 raises capacity questions</a></li>
     <li><a href="https://www.fool.com/quote/otc/anpmf/">Andean Precious Metals quote and balance sheet summary</a></li>
     <li><a href="https://kalkine.ca/news/mining/why-americas-gold-and-silver-corporation-usa-stock-is-falling-today">Kalkine: Americas Gold and Silver coverage</a></li>
+    <li><a href="https://finance.yahoo.com/markets/stocks/articles/celestica-announces-third-quarter-2026-201700139.html">Celestica Q3 2026 results and 2027 outlook</a></li>
+    <li><a href="https://www.montagegold.com/_resources/news/2026/20260811_Montage-Gold-Reports-On-Its-Q2-2026-Activities.pdf">Montage Gold Q2 2026 activities</a></li>
+    <li><a href="https://boereport.com/2026/11/04/tenaz-energy-corp-announces-q3-2026-results-2027-guidance-and-long-range-plan/">Tenaz Energy Q3 2026 results</a></li>
+    <li><a href="https://www.nasdaq.com/press-release/avino-announces-q3-2026-production-results-2026-10-15">Avino Q3 2026 production</a></li>
+    <li><a href="https://dsvmining.com/English/news-media/press-releases/press-releases-details/2026/Discovery-Reports-Record-Gold-Production--Sales-Solid-Earnings-Strong-Cash-Generation-in-Q3-2026/default.aspx">Discovery Q3 2026 results</a></li>
+    <li><a href="https://www.abrasilver.com/news-releases/abrasilvers-definitive-feasibility-study-positions-diablillos-among-the-premier-undeveloped-silver-gold-projects-globally-with-cad42b-after-tax-npv5--42-irr">AbraSilver Diablillos feasibility study</a></li>
+    <li><a href="https://www.globenewswire.com/news-release/2026/11/13/3402360/0/en/g-mining-ventures-reports-third-quarter-2026-results-strong-free-cash-flow-driven-by-solid-operational-performance-on-track-to-achieve-2026-production-and-cost-guidance.html">G Mining Ventures Q3 2026 results</a></li>
+    <li><a href="https://www.newswire.ca/news-releases/g-mining-ventures-delivers-robust-feasibility-study-for-high-grade-oko-west-gold-project-in-guyana-802847374.html">G Mining Oko West feasibility study</a></li>
+    <li><a href="https://www.globenewswire.com/news-release/2026/11/11/3401162/0/en/bird-reports-record-2026-third-quarter-results-and-raises-2027-revenue-outlook-37-q3-revenue-growth-and-adjusted-ebitda-exceeding-100-million.html">Bird Construction Q3 2026 results</a></li>
+    <li><a href="https://faradaycopper.com/news-releases/faraday-copper-announces-pea-for-copper-creek-with-5420/">Faraday Copper Creek PEA</a></li>
+    <li><a href="https://www.stocktitan.net/news/ANPMF/andean-precious-metals-reports-third-quarter-2026-financial-ig1pgjrq521y.html">Andean Precious Metals Q3 2026 results</a></li>
+    <li><a href="https://www.gurufocus.com/news/9169102/hut-8-corp-reports-q3-2026-results-revenue-misses-estimates-at-711-million-eps-matches-at-073">Hut 8 Q3 2026 results</a></li>
+    <li><a href="https://finance.yahoo.com/markets/stocks/articles/hammond-power-solutions-reports-record-221500961.html">Hammond Power Q3 2026 results</a></li>
+    <li><a href="https://mda-en.investorroom.com/2026-11-05-MDA-SPACE-REPORTS-THIRD-QUARTER-2026-RESULTS">MDA Space Q3 2026 results</a></li>
+    <li><a href="https://www.accessnewswire.com/newsroom/en/metals-and-mining/aclara-announces-filing-and-results-of-feasibility-study-for-its-flagship-carina-1156947">Aclara Carina feasibility study</a></li>
+    <li><a href="https://www.ftgcorp.com/news/firan-technology-group-corporation-ftg-announces-q3-2026-financial-results/">Firan Technology Q3 2026 results</a></li>
+    <li><a href="https://www.kitco.com/opinion/investment-trends/2026-10-21/trilogy-metals-sets-2028-arctic-decision-us-investment-closes">Kitco: Trilogy sets 2028 Arctic decision</a></li>
+    <li><a href="https://finance.yahoo.com/energy/articles/ces-energy-solutions-corp-announces-220100907.html">CES Energy Solutions Q3 2026 results</a></li>
+    <li><a href="https://www.aris-mining.com/news/detail/185/aris-mining-reports-q3-2026-results">Aris Mining Q3 2026 results</a></li>
+    <li><a href="https://www.iamgold.com/English/investors/news-releases/news-releases-details/2026/IAMGOLD-Reports-Third-Quarter-2026-Results/default.aspx">IAMGOLD Q3 2026 results</a></li>
+    <li><a href="https://perpetuaresources.com/perpetua-resources-announces-third-quarter-2026-financial-results-and-provides-project-update/">Perpetua Resources Q3 2026 results</a></li>
+    <li><a href="https://perpetuaresources.com/wp-content/uploads/U.S.-EXIMs-Board-Advances-Proposed-2.7-Billion-Loan-to-Congressional-Notice-Perpetua-Announces-Improved-Project-Economics_March-31-2026.pdf">Perpetua improved project economics (Mar 2026)</a></li>
+    <li><a href="https://www.quantisnow.com/insight/skeena-gold-silver-reports-q3-2026-financial-results-announces-management-6794871">Skeena Q3 2026 results</a></li>
+    <li><a href="https://www.mining.com/skeena-feasibility-forecasts-robust-returns-for-eskay-creek-gold-silver-development/">Skeena Eskay Creek feasibility coverage</a></li>
+    <li><a href="https://lundingold.com/news/lundin-gold-reports-third-quarter-2026-results-122865/">Lundin Gold Q3 2026 results</a></li>
+    <li><a href="https://americas-gold.com/news-releases/2026/americas-gold-and-silver-reports-financial-results-for-q3-2026-following-record-quarterly-silver-production-driven-by-strong/">Americas Gold and Silver Q3 2026 results</a></li>
+    <li><a href="https://www.globenewswire.com/news-release/2026/10/29/3391128/0/en/telesat-reports-results-for-the-three-and-nine-months-ended-september-30-2026.html">Telesat Q3 2026 results</a></li>
+    <li><a href="https://www.globenewswire.com/news-release/2026/11/11/3400486/0/en/valeura-energy-inc-exploration-development-and-production-success-in-q3-2026.html">Valeura Energy Q3 2026 results</a></li>
+    <li><a href="https://stockhouse.com/news/press-releases/2026/11/05/extendicare-announces-2026-third-quarter-results">Extendicare Q3 2026 results</a></li>
+    <li><a href="https://www.nasdaq.com/press-release/kinross-reports-2026-third-quarter-results-2026-10-28">Kinross Q3 2026 results</a></li>
+    <li><a href="https://www.northernminer.com/news/kinross-gold-cuts-output-boots-shareholder-payout/1003895099/">Northern Miner: Kinross cuts output, boosts payout</a></li>
+    <li><a href="https://www.manilatimes.net/2026/11/13/tmt-newswire/globenewswire/dpm-metals-reports-third-quarter-2026-financial-results-expects-to-achieve-higher-end-of-2026-production-guidance/2469165">DPM Metals Q3 2026 results</a></li>
+    <li><a href="https://hudbayminerals.com/investors/press-releases/press-release-details/2026/Hudbay-Delivers-Record-Third-Quarter-2026-Results-Further-Improves-Cost-Guidance-and-Advances-Copper-Growth-Pipeline/default.aspx">Hudbay Q3 2026 results</a></li>
   </ul>
 </section>
 </div>
@@ -293,7 +413,7 @@ run:"High leverage to silver as the metal ran to a record in January 2026.",
 now:"64% off the high, near the bottom of its range. That move tracks silver's own fall of about 60%. The 14x P/E uses earnings from a much higher silver price, so forward earnings will be lower.",
 risk:"Pure silver price sensitivity, small scale, and Mexican permitting and tax policy.",
 watch:"La Preciosa ramp-up and all-in sustaining costs at today's silver price."},
-{rank:6,t:"DSV",name:"Discovery (Discovery Silver)",sector:"Gold",gain:934,p:9.88,hi:13.43,lo:6.75,pe:null,y:0,mcap:8.04,stance:"Neutral",
+{rank:6,t:"DSV",name:"Discovery Mining",sector:"Gold",gain:934,p:9.88,hi:13.43,lo:6.75,pe:null,y:0,mcap:8.04,stance:"Neutral",
 biz:"Turned from a silver developer into a gold producer by buying Newmont's Porcupine complex in Timmins, Ontario in 2025. Also holds the Cordero silver project in Mexico.",
 run:"The Porcupine deal brought a large, long-life Canadian gold operation at a price that looked cheap as gold rallied.",
 now:"26% off the high, mid-range, with an $8B market value. The feed shows no trailing EPS, so earnings visibility from the acquired assets is still building.",
@@ -389,7 +509,7 @@ run:"Final permits, U.S. government support and full financing.",
 now:"54% off the high. Reported as fully financed and in construction, aiming for initial production in late 2029. A May 2026 motion for a preliminary injunction against some construction is a legal risk.",
 risk:"Litigation, construction cost inflation and a long time to first revenue.",
 watch:"The injunction ruling and construction milestones."},
-{rank:22,t:"SKE",name:"Skeena Resources",sector:"Gold",gain:492,p:41.58,hi:53,lo:26.64,pe:null,y:0,mcap:5.22,stance:"Constructive",
+{rank:22,t:"SKE",name:"Skeena Gold & Silver",sector:"Gold",gain:492,p:41.58,hi:53,lo:26.64,pe:null,y:0,mcap:5.22,stance:"Constructive",
 biz:"Restarting the Eskay Creek gold-silver mine in British Columbia, a high-grade open pit.",
 run:"Full financing, permits and construction progress on a top-tier Canadian asset.",
 now:"22% off the high, mid-range. A late-stage developer in a safe jurisdiction.",
@@ -487,7 +607,7 @@ const id=t=>"s-"+t.replace(/\./g,"-");
 /* chart */
 function chart(){
   const svg=document.getElementById("ddchart"), cs=getComputedStyle(document.documentElement);
-  const col={Constructive:cs.getPropertyValue("--good"),Neutral:cs.getPropertyValue("--warn"),Cautious:cs.getPropertyValue("--bad")};
+  const col={Buy:cs.getPropertyValue("--good"),Hold:cs.getPropertyValue("--warn"),Sell:cs.getPropertyValue("--bad"),"Not rated":cs.getPropertyValue("--muted")};
   const muted=cs.getPropertyValue("--muted"), line=cs.getPropertyValue("--line"), fg=cs.getPropertyValue("--fg");
   const rows=[...D].sort((a,b)=>a.off-b.off);
   const W=900,L=64,R=50,T=24,rowH=20,H=T+rows.length*rowH+30,max=80;
@@ -496,7 +616,7 @@ function chart(){
   for(let v=0;v<=max;v+=20){s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T-6}" y2="${H-26}" stroke="${line}" stroke-width="1"/><text x="${x(v)}" y="${H-10}" font-size="11" text-anchor="middle" fill="${muted}" font-family="JetBrains Mono,monospace">-${v}%</text>`;}
   rows.forEach((d,i)=>{const y=T+i*rowH;
     s+=`<text x="${L-8}" y="${y+13}" font-size="11.5" text-anchor="end" fill="${fg}" font-family="JetBrains Mono,monospace">${d.t}</text>`;
-    s+=`<rect x="${L}" y="${y+3}" width="${x(d.off)-L}" height="13" rx="2" fill="${col[d.stance]}"><title>${d.name}: ${fmt(d.off,1)}%</title></rect>`;
+    s+=`<rect x="${L}" y="${y+3}" width="${x(d.off)-L}" height="13" rx="2" fill="${col[d.rating]||cs.getPropertyValue("--muted")}"><title>${d.name}: ${fmt(d.off,1)}%</title></rect>`;
     s+=`<text x="${x(d.off)+6}" y="${y+13}" font-size="11" fill="${muted}" font-family="JetBrains Mono,monospace">${fmt(d.off,0)}%</text>`;});
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=s;
 }
@@ -535,10 +655,11 @@ function table(){
     let av=a[sortK],bv=b[sortK]; if(av==null)av=-1e9; if(bv==null)bv=-1e9;
     return (typeof av==="string"?av.localeCompare(bv):av-bv)*sortDir;});
   document.querySelector("#tbl tbody").innerHTML=rows.map(d=>`<tr>
-    <td class="r num">${d.rank}</td><td class="mono"><a href="#${id(d.t)}">${d.t}</a></td><td>${esc(d.name)}</td><td>${esc(d.sector)}</td>
+    <td class="r num">${d.rank}</td><td class="mono"><a href="#${rid(d.t)}">${d.t}</a></td><td>${esc(d.name)}</td><td>${esc(d.sector)}</td>
     <td class="r num">${fmt(d.gain,0)}%</td><td class="r num">${fmt(d.p)}</td><td class="r num">${fmt(d.mcap,2)}B</td>
     <td class="r num neg">${fmt(d.off,1)}%</td><td class="r num">${d.pe?fmt(d.pe,1)+"x":"&ndash;"}</td>
-    <td class="r num">${d.y?fmt(d.y,2)+"%":"&ndash;"}</td><td><span class="pill s-${d.stance}">${d.stance}</span></td></tr>`).join("");
+    <td class="r num">${d.y?fmt(d.y,2)+"%":"&ndash;"}</td><td class="r num">${d.tgt==null?"&ndash;":fmt(d.tgt)}</td>
+    <td class="r num ${d.upp==null?"":(d.upp<0?"neg":"pos")}">${d.upp==null?"&ndash;":(d.upp>0?"+":"")+fmt(d.upp,0)+"%"}</td><td>${pill(d.rating)}</td></tr>`).join("");
   document.querySelectorAll("#tbl th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sortK?(sortDir>0?"ascending":"descending"):"none"));
 }
 document.querySelectorAll("#tbl th").forEach(th=>th.querySelector("button").onclick=()=>{
@@ -549,7 +670,7 @@ let pK="sp",pDir=-1;
 function pubtable(){
   const rows=[...D].sort((a,b)=>{const av=a[pK],bv=b[pK];return (typeof av==="string"?av.localeCompare(bv):av-bv)*pDir;});
   document.querySelector("#pubtbl tbody").innerHTML=rows.map(d=>`<tr>
-    <td class="r num">${d.rank}</td><td class="mono"><a href="#${id(d.t)}">${d.t}</a></td><td>${esc(d.name)}</td><td>${esc(d.sector)}</td>
+    <td class="r num">${d.rank}</td><td class="mono"><a href="#${rid(d.t)}">${d.t}</a></td><td>${esc(d.name)}</td><td>${esc(d.sector)}</td>
     <td class="r num">${fmt(d.pub)}</td><td class="r num">${fmt(d.p)}</td>
     <td class="r num ${d.sp<0?"neg":"pos"}">${d.sp>0?"+":""}${fmt(d.sp,1)}%</td><td class="note">${esc(d.spNote)}</td></tr>`).join("");
   document.querySelectorAll("#pubtbl th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===pK?(pDir>0?"ascending":"descending"):"none"));
@@ -557,48 +678,175 @@ function pubtable(){
 document.querySelectorAll("#pubtbl th").forEach(th=>th.querySelector("button").onclick=()=>{
   const k=th.dataset.k; if(k===pK)pDir*=-1; else{pK=k;pDir=(k==="sp"?-1:1);} pubtable();});
 
-/* tabs: #today and #at-publication; any other hash opens the panel holding that element */
-const VIEWS=["today","at-publication"];
+/* ---------- shared helpers ---------- */
+const rid=t=>"r-"+t.replace(/\./g,"-");
+const byT=Object.fromEntries(D.map(d=>[d.t,d]));
+const ridToT=Object.fromEntries(D.map(d=>[rid(d.t),d.t]));
+const pill=r=>`<span class="pill r-${(r||"Not").split(" ")[0]}">${esc(r||"Pending")}</span>`;
+let M=null, META=null, cur=null;
+const SECTORS={gold:"Gold producers and developers",silver:"Silver",copper:"Copper and critical minerals",energy:"Energy",tech:"Technology, space and digital infrastructure",ind:"Industrials and health care"};
+const pct=v=>v==null?"n/a":(v>0?"+":"")+fmt(v*100,1)+"%";
+const money=v=>v==null?"n/a":"C$"+fmt(v);
+
+/* ---------- tabs: #today, #reports, #peers, #at-publication; #r-TICKER opens a report ---------- */
+const VIEWS=["today","reports","peers","at-publication"];
+const TABS={today:"tab-today",reports:"tab-reports",peers:"tab-peers","at-publication":"tab-pub"};
 function show(v){
-  VIEWS.forEach(x=>{document.getElementById(x).hidden=(x!==v);});
-  document.getElementById("tab-today").setAttribute("aria-selected",String(v==="today"));
-  document.getElementById("tab-pub").setAttribute("aria-selected",String(v==="at-publication"));
+  VIEWS.forEach(x=>{document.getElementById(x).hidden=(x!==v);
+    document.getElementById(TABS[x]).setAttribute("aria-selected",String(x===v));});
 }
 function route(){
-  const h=location.hash.slice(1);
-  if(!h||VIEWS.includes(h)){show(h||"today");return;}
+  let h=location.hash.slice(1);
+  if(h.startsWith("s-")) h="r-"+h.slice(2);            /* links from the earlier version */
+  if(!h||VIEWS.includes(h)){show(h||"today"); if(h==="reports"&&M&&!cur) openReport(D[0].t,false); return;}
+  if(ridToT[h]){show("reports"); if(M) openReport(ridToT[h],true); return;}
   const el=document.getElementById(h), panel=el&&el.closest(".panel");
-  show(panel?panel.id:"today");
-  if(el) el.scrollIntoView();
+  show(panel?panel.id:"today"); if(el) el.scrollIntoView();
 }
 window.addEventListener("hashchange",route);
 
-/* cards */
-function cards(){
-  document.getElementById("cards").innerHTML=D.map(d=>`<article class="card" id="${id(d.t)}">
-    <div class="card-head"><div class="card-title"><span class="rank">TSX30 rank ${d.rank} &middot; TSX: ${d.t} &middot; ${esc(d.sector)}</span><h3>${esc(d.name)}</h3></div>
-    <span class="pill s-${d.stance}">${d.stance}</span></div>
-    <div class="stats">
-      <div class="stat"><span class="k">3-yr gain</span><span class="v">${fmt(d.gain,0)}%</span></div>
-      <div class="stat"><span class="k">Price</span><span class="v">$${fmt(d.p)}</span></div>
-      <div class="stat"><span class="k">Mkt cap</span><span class="v">$${fmt(d.mcap,2)}B</span></div>
-      <div class="stat"><span class="k">Off high</span><span class="v neg">${fmt(d.off,1)}%</span></div>
-      <div class="stat"><span class="k">Trailing P/E</span><span class="v">${d.pe?fmt(d.pe,1)+"x":"n/m"}</span></div>
-      <div class="stat"><span class="k">Yield</span><span class="v">${d.y?fmt(d.y,2)+"%":"&ndash;"}</span></div>
-    </div>
-    <div class="range" aria-label="52-week range"><div class="bar"><div class="fill" style="width:${d.pos*100}%"></div><div class="dot" style="left:${d.pos*100}%"></div></div>
-      <div class="ends"><span>52w low $${fmt(d.lo)}</span><span>52w high $${fmt(d.hi)}</span></div></div>
-    <div class="body">
-      <div><h4>Business</h4><p>${esc(d.biz)}</p></div>
-      <div><h4>What drove the run</h4><p>${esc(d.run)}</p></div>
-      <div><h4>Where it stands now</h4><p>${esc(d.now)}</p></div>
-      <div><h4>Key risks</h4><p>${esc(d.risk)}</p></div>
-    </div>
-    <p class="watch"><b>What to watch:</b> ${esc(d.watch)}</p>
-  </article>`).join("");
+/* ---------- report picker ---------- */
+function picker(){
+  const sel=document.getElementById("rp-select");
+  sel.innerHTML=D.map(d=>`<option value="${d.t}">${d.rank}. ${esc(d.name)} (${d.t})</option>`).join("");
+  sel.onchange=()=>{location.hash=rid(sel.value);};
+  const cs=getComputedStyle(document.documentElement);
+  const col={Buy:"--good",Hold:"--warn",Sell:"--bad","Not rated":"--muted"};
+  document.getElementById("rp-chips").innerHTML=D.map(d=>
+    `<button type="button" id="chip-${rid(d.t)}" data-t="${d.t}" aria-pressed="false" title="${esc(d.name)}: ${esc(M[d.t].rating)}"><i style="background:var(${col[M[d.t].rating]})"></i>${d.t}</button>`).join("");
+  document.querySelectorAll("#rp-chips button").forEach(b=>b.onclick=()=>{location.hash=rid(b.dataset.t);});
 }
-const charts=()=>{chart();pubchart();};
-filters();table();pubtable();cards();charts();route();
+
+/* ---------- one company report ---------- */
+function openReport(t,scroll){
+  cur=t; const d=byT[t], m=M[t], i=D.indexOf(d);
+  document.getElementById("rp-select").value=t;
+  document.querySelectorAll("#rp-chips button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.t===t)));
+  const tags=[m.spec?'<span class="tag">Speculative</span>':"", m.conf==="Low"?'<span class="tag">Low confidence</span>':""].join("");
+  const sec=(n,title,body)=>`<section class="rp-sec"><span class="n">${String(n).padStart(2,"0")}</span><div class="c"><h3>${title}</h3>${body}</div></section>`;
+  const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  const fcRows=m.fc.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td class="muted">${esc(r[3])}</td></tr>`).join("");
+  const catRows=m.catalysts.map(r=>`<tr><td class="mono">${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("");
+  const ratingLine = m.tgt==null
+    ? "No price target. The valuation section explains which inputs are missing."
+    : `Base-case target ${money(m.tgt)}, ${pct(m.up)} against the Nov 27 close of ${money(m.price)}. Bull case ${money(m.bull)}, bear case ${money(m.bear)}.`;
+  const prev=D[(i+29)%30], next=D[(i+1)%30];
+  document.getElementById("rp").innerHTML=`
+  <div class="rp-head">
+    <div><span class="rank">TSX30 rank ${d.rank} &middot; TSX: ${d.t} &middot; ${esc(d.sector)} &middot; 3-yr gain ${fmt(d.gain,0)}%</span><h2>${esc(d.name)}</h2></div>
+    <div class="rp-badges">${pill(m.rating)}${tags}</div>
+  </div>
+  <div class="kpis">
+    <div><span class="k">Price Nov 27</span><span class="v">${money(d.p)}</span></div>
+    <div><span class="k">Target</span><span class="v">${money(m.tgt)}</span></div>
+    <div><span class="k">Upside</span><span class="v ${m.up==null?"":(m.up<0?"neg":"pos")}">${pct(m.up)}</span></div>
+    <div><span class="k">Bull / bear</span><span class="v">${m.bull==null?"n/a":fmt(m.bull)+" / "+fmt(m.bear)}</span></div>
+    <div><span class="k">Mkt cap</span><span class="v">C$${fmt(d.mcap,2)}B</span></div>
+    <div><span class="k">Trailing P/E</span><span class="v">${d.pe?fmt(d.pe,1)+"x":"n/m"}</span></div>
+    <div><span class="k">Off 52w high</span><span class="v neg">${fmt(d.off,1)}%</span></div>
+  </div>
+  <figure><svg id="rp-price" role="img" aria-label="Monthly closing price for ${esc(d.name)}, December 2023 to November 2026, with the price target"></svg>
+    <figcaption>Monthly closes, Dec 2023 to Nov 27, 2026 (C$). Dot marks the Sep 9 announcement. Dashed line is the base-case target.</figcaption></figure>
+  ${sec(1,"Business overview",`<p>${esc(d.biz)}</p><p class="note-line">What drove the three-year run: ${esc(d.run)}</p>`)}
+  ${sec(2,"Investment thesis",list(m.thesis))}
+  ${sec(3,"Financial analysis",`<p>${esc(m.fin)}</p><p class="note-line">Latest reported quarter and guidance. Multi-year statements were not retrieved in this session.</p>`)}
+  ${sec(4,"Earnings forecasts",`<div class="tablebox"><table class="fc"><thead><tr><th>Metric</th><th>2026 (reported or guided)</th><th>2027E (this report)</th><th>Notes</th></tr></thead><tbody>${fcRows}</tbody></table></div>
+      <p class="note-line">Consensus estimates were not available in this session, so these are standalone estimates.</p>`)}
+  ${sec(5,"Valuation",`<p class="note-line">Method: ${esc(m.primary)}</p>${list(m.method)}${m.tgt==null?"":'<div class="scen"><svg id="rp-scen" role="img" aria-label="Bear, base and bull values against the current price"></svg></div>'}`)}
+  ${sec(6,"Catalysts",`<div class="tablebox"><table class="plain"><thead><tr><th>When</th><th>Event</th></tr></thead><tbody>${catRows}</tbody></table></div>`)}
+  ${sec(7,"Risks",list(m.risks))}
+  ${sec(8,"Rating",`<div class="rating-box">${pill(m.rating)}<span>${esc(ratingLine)}</span></div>
+      <p class="note-line">Rating rule: Buy if the base case is more than 15% above the price, Sell if more than 15% below, Hold in between.${m.conf==="Low"?" Low confidence: key inputs are assumptions, listed in the valuation section.":""}${m.spec?" Speculative: value depends on a project that is not yet producing.":""}</p>`)}
+  <div class="extra">
+    <div><h4>Management and governance</h4><p>${esc(m.mgmt)}</p></div>
+    <div><h4>Industry context</h4><p>${esc(META.industry[m.sector])}</p></div>
+    <div><h4>Since publication</h4><p>Sep 9 close ${money(d.pub)}, now ${money(d.p)} (${d.sp>0?"+":""}${fmt(d.sp,1)}%). ${esc(d.spNote)}</p></div>
+  </div>
+  <div class="rp-nav"><button type="button" id="rp-prev">&larr; ${esc(prev.name)}</button><button type="button" id="rp-next">${esc(next.name)} &rarr;</button></div>`;
+  document.getElementById("rp-prev").onclick=()=>{location.hash=rid(prev.t);};
+  document.getElementById("rp-next").onclick=()=>{location.hash=rid(next.t);};
+  drawReportCharts();
+  if(scroll) document.getElementById("rp-select").closest("section").scrollIntoView();
+}
+
+function niceStep(range){const r=range/4,p=Math.pow(10,Math.floor(Math.log10(r))),n=r/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
+function drawReportCharts(){
+  if(!cur) return;
+  const d=byT[cur], m=M[cur], cs=getComputedStyle(document.documentElement), v=n=>cs.getPropertyValue(n).trim();
+  const mono='font-family="JetBrains Mono,monospace"';
+  /* price chart */
+  const h=m.hist, W=760, H=260, L=52, R=104, T=16, B=30;
+  const vals=[...h, ...(m.tgt!=null?[m.tgt]:[])];
+  let lo=Math.min(...vals), hi=Math.max(...vals); const pad=(hi-lo)*0.08||1; lo=Math.max(0,lo-pad); hi=hi+pad;
+  const step=niceStep(hi-lo), y0=Math.floor(lo/step)*step, y1=Math.ceil(hi/step)*step;
+  const x=i=>L+i*(W-L-R)/(h.length-1), y=val=>T+(1-(val-y0)/(y1-y0))*(H-T-B);
+  let s="";
+  for(let g=y0; g<=y1+1e-9; g+=step){s+=`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" stroke="${v("--line")}"/><text x="${L-8}" y="${y(g)+4}" font-size="11" text-anchor="end" fill="${v("--muted")}" ${mono}>${g>=100?fmt(g,0):fmt(g,g<10?2:1)}</text>`;}
+  [[1,"2024"],[13,"2025"],[25,"2026"]].forEach(([i,l])=>{s+=`<line x1="${x(i)}" x2="${x(i)}" y1="${H-B}" y2="${H-B+5}" stroke="${v("--muted")}"/><text x="${x(i)}" y="${H-B+18}" font-size="11" text-anchor="middle" fill="${v("--muted")}" ${mono}>${l}</text>`;});
+  const pts=h.map((p,i)=>`${x(i)},${y(p)}`).join(" ");
+  s+=`<polygon points="${x(0)},${H-B} ${pts} ${x(h.length-1)},${H-B}" fill="${v("--accent")}" fill-opacity="0.08"/>`;
+  s+=`<polyline points="${pts}" fill="none" stroke="${v("--accent")}" stroke-width="2" stroke-linejoin="round"/>`;
+  s+=`<circle cx="${x(33)}" cy="${y(h[33])}" r="4" fill="${v("--surface")}" stroke="${v("--fg")}" stroke-width="1.5"><title>Sep 2026 close</title></circle>`;
+  s+=`<circle cx="${x(35)}" cy="${y(h[35])}" r="4" fill="${v("--accent")}"/>`;
+  s+=`<text x="${x(35)+8}" y="${y(h[35])+4}" font-size="11" fill="${v("--fg")}" ${mono}>${fmt(h[35])}</text>`;
+  if(m.tgt!=null){
+    s+=`<line x1="${L}" x2="${W-R}" y1="${y(m.tgt)}" y2="${y(m.tgt)}" stroke="${v("--fg")}" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+    const ty=Math.abs(y(m.tgt)-y(h[35]))<14?y(m.tgt)-10:y(m.tgt)+4;
+    s+=`<text x="${W-R+8}" y="${ty}" font-size="11" fill="${v("--fg")}" ${mono}>Target ${fmt(m.tgt)}</text>`;
+  }
+  const svg=document.getElementById("rp-price"); svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=s;
+  /* scenario strip */
+  const sc=document.getElementById("rp-scen"); if(!sc) return;
+  const pts2=[m.bear,m.tgt,m.bull,m.price]; let a=Math.min(...pts2), b=Math.max(...pts2); const pd=(b-a)*0.12||1; a=Math.max(0,a-pd); b+=pd;
+  const SW=760, SH=96, SL=24, SR=24, sx=val=>SL+(val-a)/(b-a)*(SW-SL-SR), cy=46;
+  let t2=`<line x1="${SL}" x2="${SW-SR}" y1="${cy}" y2="${cy}" stroke="${v("--track")}" stroke-width="8" stroke-linecap="round"/>`;
+  t2+=`<line x1="${sx(m.bear)}" x2="${sx(m.bull)}" y1="${cy}" y2="${cy}" stroke="${v("--accent")}" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>`;
+  const lab=(val,txt,big)=>`<circle cx="${sx(val)}" cy="${cy}" r="${big?8:5}" fill="${v("--accent")}" stroke="${v("--surface")}" stroke-width="2"/><text x="${sx(val)}" y="${cy-16}" font-size="11.5" text-anchor="middle" fill="${v("--fg")}" ${mono}>${txt} ${fmt(val)}</text>`;
+  const close=(p,q)=>Math.abs(sx(p)-sx(q))<70;
+  t2+=lab(m.bear,"Bear",false)+lab(m.bull,"Bull",false);
+  t2+=`<circle cx="${sx(m.tgt)}" cy="${cy}" r="8" fill="${v("--accent")}" stroke="${v("--surface")}" stroke-width="2"/><text x="${sx(m.tgt)}" y="${close(m.tgt,m.bear)||close(m.tgt,m.bull)?cy-30:cy-16}" font-size="11.5" font-weight="600" text-anchor="middle" fill="${v("--fg")}" ${mono}>Base ${fmt(m.tgt)}</text>`;
+  t2+=`<line x1="${sx(m.price)}" x2="${sx(m.price)}" y1="${cy-12}" y2="${cy+14}" stroke="${v("--fg")}" stroke-width="2"/><text x="${sx(m.price)}" y="${cy+30}" font-size="11.5" text-anchor="middle" fill="${v("--muted")}" ${mono}>Price ${fmt(m.price)}</text>`;
+  sc.setAttribute("viewBox",`0 0 ${SW} ${SH}`); sc.innerHTML=t2;
+}
+
+/* ---------- peer valuation tab ---------- */
+function peers(){
+  const counts={Buy:0,Hold:0,Sell:0,"Not rated":0}; D.forEach(d=>counts[M[d.t].rating]++);
+  document.getElementById("rating-tiles").innerHTML=[["Buy","pos"],["Hold",""],["Sell","neg"],["Not rated",""]].map(([k,c])=>
+    `<div><span class="k">${k}</span><span class="v ${c}">${counts[k]}</span><span class="n">${D.filter(d=>M[d.t].rating===k).map(d=>d.t).join(", ")||"None"}</span></div>`).join("");
+  const dk=META.decks;
+  document.getElementById("deck-table").innerHTML=`<thead><tr><th>Input</th><th class="r">Bear</th><th class="r">Base</th><th class="r">Bull</th></tr></thead><tbody>
+    <tr><td>Gold (US$/oz)</td><td class="r num">${fmt(dk.bear.au,0)}</td><td class="r num">${fmt(dk.base.au,0)}</td><td class="r num">${fmt(dk.bull.au,0)}</td></tr>
+    <tr><td>Silver (US$/oz)</td><td class="r num">${fmt(dk.bear.ag,0)}</td><td class="r num">${fmt(dk.base.ag,0)}</td><td class="r num">${fmt(dk.bull.ag,0)}</td></tr>
+    <tr><td>Copper (US$/lb)</td><td class="r num">${fmt(dk.bear.cu)}</td><td class="r num">${fmt(dk.base.cu)}</td><td class="r num">${fmt(dk.bull.cu)}</td></tr>
+    <tr><td>Brent (US$/bbl)</td><td class="r num">${fmt(dk.bear.brent,0)}</td><td class="r num">${fmt(dk.base.brent,0)}</td><td class="r num">${fmt(dk.bull.brent,0)}</td></tr></tbody>`;
+  document.getElementById("peer-tables").innerHTML=Object.entries(SECTORS).map(([k,label])=>{
+    const rows=D.filter(d=>M[d.t].sector===k).sort((a,b)=>(M[b.t].up??-9)-(M[a.t].up??-9));
+    return `<section><h3>${label}</h3><p class="muted small">${esc(META.industry[k])}</p>
+    <div class="tablebox"><table><thead><tr><th>Ticker</th><th>Company</th><th class="r">Price</th><th class="r">Target</th><th class="r">Upside</th><th>Rating</th><th>Method</th><th class="r">Trailing P/E</th><th class="r">Mkt cap</th></tr></thead><tbody>
+    ${rows.map(d=>{const m=M[d.t];return `<tr><td class="mono"><a href="#${rid(d.t)}">${d.t}</a></td><td>${esc(d.name)}</td><td class="r num">${fmt(d.p)}</td>
+      <td class="r num">${m.tgt==null?"&ndash;":fmt(m.tgt)}</td><td class="r num ${m.up==null?"":(m.up<0?"neg":"pos")}">${pct(m.up)}</td><td>${pill(m.rating)}${m.conf==="Low"?' <span class="tag">Low conf.</span>':""}</td>
+      <td>${esc(m.primary)}</td><td class="r num">${d.pe?fmt(d.pe,1)+"x":"n/m"}</td><td class="r num">C$${fmt(d.mcap,2)}B</td></tr>`;}).join("")}
+    </tbody></table></div></section>`;}).join("");
+}
+
+/* ---------- start ---------- */
+async function init(){
+  filters(); table(); pubtable(); charts(); route();
+  try{
+    const r=await fetch("reports.json"); if(!r.ok) throw new Error(r.status);
+    const data=await r.json(); M=data.co; META=data.meta;
+  }catch(e){
+    document.getElementById("rp").innerHTML='<p>The report data did not load. Reload the page to try again.</p>';
+    return;
+  }
+  D.forEach(d=>{const m=M[d.t]; d.rating=m.rating; d.tgt=m.tgt; d.upp=m.up==null?null:m.up*100;});
+  picker(); peers(); table(); charts(); route();
+  if(!cur) openReport(D[0].t,false);
+}
+
+const charts=()=>{chart();pubchart();if(cur)drawReportCharts();};
+init();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",charts);
 new MutationObserver(charts).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 </script>
