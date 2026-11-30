@@ -30,6 +30,7 @@ for y in sorted(lists.L, reverse=True):
         out["co"][t] = r
 
 for y in sorted(lists.L, reverse=True):
+    if y in lists.HYPO: continue
     rows = []
     for rank, name, t, gain in lists.L[y]:
         status = "2026" if t in lists.COVERED_2026 else ("report" if t in out["co"] else "pending")
@@ -40,6 +41,7 @@ for y, rows in out["classes"].items():
     for r in rows:
         if r["t"] in out["co"]:
             out["co"][r["t"]].setdefault("appear", []).append([int(y), r["rank"], r["gain"]])
+out["pre"] = json.load(open(os.path.join(D, "hypo_lists.json")))
 json.dump(out, open(sys.argv[1], "w"), separators=(",", ":"))
 print("years with reports:", done_years, "companies:", len(out["co"]), "size KB:", os.path.getsize(sys.argv[1]) // 1024)
 for t, r in out["co"].items():

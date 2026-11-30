@@ -190,6 +190,7 @@ table.plain{min-width:0}
   <a role="tab" id="tab-peers" href="#peers" aria-controls="peers" aria-selected="false">Peer valuation<span>By sector</span></a>
   <a role="tab" id="tab-pub" href="#at-publication" aria-controls="at-publication" aria-selected="false">At publication<span>Sep 9 baseline</span></a>
   <a role="tab" id="tab-past" href="#past" aria-controls="past" aria-selected="false">Past classes<span>2019 to 2025</span></a>
+  <a role="tab" id="tab-pre" href="#pre2019" aria-controls="pre2019" aria-selected="false">Before 2019<span>2015 to 2018, hypothetical</span></a>
 </nav>
 
 <div class="panel" id="today" role="tabpanel" aria-labelledby="tab-today">
@@ -299,6 +300,25 @@ table.plain{min-width:0}
     <th class="r">Rank</th><th>Ticker</th><th>Company</th><th class="r">3-yr gain</th><th class="r">Release price</th><th class="r">Now</th><th class="r">Since release</th><th class="r">Target</th><th>Rating</th></tr></thead><tbody></tbody></table></div>
 </section>
 <article id="pr" class="rp" hidden></article>
+</div>
+
+<div class="panel" id="pre2019" role="tabpanel" aria-labelledby="tab-pre" hidden>
+<section>
+  <h2>Before 2019: hypothetical lists</h2>
+  <p>The TSX30 began in 2019. These lists apply its test to 2015 through 2018: TSX stocks ranked by share price gain over the three years to the end of June of the list year, keeping only companies worth at least C$1B at the end of the window. Prices are split-adjusted monthly closes; gains are price only, without dividends.</p>
+  <div class="controls" id="pre-years" role="group" aria-label="Choose a list year"></div>
+  <p class="muted small" id="pre-summary"></p>
+  <div class="tablebox"><table id="pre-tbl"><thead><tr>
+    <th class="r">Rank</th><th>Ticker</th><th>Company</th><th class="r" id="pre-h1">Start</th><th class="r" id="pre-h2">End</th><th class="r">3-yr gain</th><th class="r">Now</th><th>Report</th></tr></thead><tbody></tbody></table></div>
+  <h3>Limits</h3>
+  <ul class="small">
+    <li>Companies later acquired or delisted have no price history in this data and are missing. Likely winners left out include Kirkland Lake Gold, Aphria, Norbord, The Stars Group (Amaya), Concordia, Catamaran and Home Capital. Boyd Group, Canadian Pacific and Thomson Reuters also have no history for these years.</li>
+    <li>About 70 likely winners were screened, not every TSX stock, so some mid-sized companies that crossed C$1B may be missing, mainly near the bottom of the 2016 and 2017 lists.</li>
+    <li>Market caps at the end of each window are estimates. Excluded as under C$1B: Cargojet (all years), MTY Food and Enghouse (2015 to 2017), New Flyer (2015), Cascades (2016), goeasy, Wesdome and NexGen (2018). AutoCanada (2015) sits at about C$1B and is kept.</li>
+    <li>Colliers and FirstService have a clean history only from their June 2015 split. Couche-Tard has no June 2012 price in this feed, so it is not ranked for 2015.</li>
+    <li>Reports link where one exists: from a later class, the 2026 list, or the 2018 reports written for this tab.</li>
+  </ul>
+</section>
 </div>
 
 <div class="panel" id="at-publication" role="tabpanel" aria-labelledby="tab-pub" hidden>
@@ -721,8 +741,8 @@ const pct=v=>v==null?"n/a":(v>0?"+":"")+fmt(v*100,1)+"%";
 const money=v=>v==null?"n/a":"C$"+fmt(v);
 
 /* ---------- tabs: #today, #reports, #peers, #at-publication; #r-TICKER opens a report ---------- */
-const VIEWS=["today","reports","peers","at-publication","past"];
-const TABS={today:"tab-today",reports:"tab-reports",peers:"tab-peers","at-publication":"tab-pub",past:"tab-past"};
+const VIEWS=["today","reports","peers","at-publication","past","pre2019"];
+const TABS={today:"tab-today",reports:"tab-reports",peers:"tab-peers","at-publication":"tab-pub",past:"tab-past",pre2019:"tab-pre"};
 function show(v){
   VIEWS.forEach(x=>{document.getElementById(x).hidden=(x!==v);
     document.getElementById(TABS[x]).setAttribute("aria-selected",String(x===v));});
@@ -730,9 +750,10 @@ function show(v){
 function route(){
   let h=location.hash.slice(1);
   if(h.startsWith("s-")) h="r-"+h.slice(2);            /* links from the earlier version */
-  if(!h||VIEWS.includes(h)){show(h||"today"); if(h==="reports"&&M&&!cur) openReport(D[0].t,false); if(h==="past"&&P) pastYear(pastY||2025); return;}
+  if(!h||VIEWS.includes(h)){show(h||"today"); if(h==="reports"&&M&&!cur) openReport(D[0].t,false); if(h==="past"&&P) pastYear(pastY||2025); if(h==="pre2019"&&P) preYear(preY||2018); return;}
   if(ridToT[h]){show("reports"); if(M) openReport(ridToT[h],true); return;}
-  if(/^y-20(1[5-9]|2[0-5])$/.test(h)){show("past"); if(P) pastYear(+h.slice(2)); return;}
+  if(/^y-20(19|2[0-5])$/.test(h)){show("past"); if(P) pastYear(+h.slice(2)); return;}
+  if(/^h-201[5-8]$/.test(h)){show("pre2019"); if(P) preYear(+h.slice(2)); return;}
   if(h.startsWith("pr-")){show("past"); if(P) openPast(h.slice(3).replace(/-/g,"."),true); return;}
   const el=document.getElementById(h), panel=el&&el.closest(".panel");
   show(panel?panel.id:"today"); if(el) el.scrollIntoView();
@@ -947,12 +968,29 @@ function peers(){
     </tbody></table></div></section>`;}).join("");
 }
 
+/* ---------- before 2019 (hypothetical) ---------- */
+let preY=null;
+function preYear(y){
+  preY=y; const L=P.pre&&P.pre.lists; if(!L) return;
+  const years=Object.keys(L).map(Number).sort((a,b)=>b-a);
+  document.getElementById("pre-years").innerHTML=years.map(v=>`<button type="button" id="hy-${v}" aria-pressed="${v===y}">${v}</button>`).join("");
+  document.querySelectorAll("#pre-years button").forEach(b=>b.onclick=()=>{location.hash="h-"+b.id.slice(3);});
+  const rows=L[y]; let nRep=0;
+  document.getElementById("pre-h1").textContent="Jun "+(y-3); document.getElementById("pre-h2").textContent="Jun "+y;
+  document.querySelector("#pre-tbl tbody").innerHTML=rows.map(([rank,t,name,a,b,g])=>{
+    const c=P.co[t], d=byT[t]; let now=null, link="&ndash;";
+    if(c){now=c.q&&c.q.p; link=`<a href="#${prid(t)}">Report</a> ${pill(c.rating)}`; nRep++;}
+    else if(d){now=d.p; link=`<a href="#${rid(t)}">2026 report</a> ${pill(d.rating)}`; nRep++;}
+    return `<tr><td class="r num">${rank}</td><td class="mono">${esc(t)}</td><td>${esc(name)}</td><td class="r num">${fmt(a)}</td><td class="r num">${fmt(b)}</td><td class="r num pos">${fmt(g,0)}%</td><td class="r num">${now?fmt(now):"&ndash;"}</td><td>${link}</td></tr>`;}).join("");
+  document.getElementById("pre-summary").textContent=`Hypothetical ${y} list, June ${y-3} to June ${y}. ${P.pre.eligible[y]} screened companies passed the C$1B test; the top 30 are shown. ${nRep} of 30 have a report.`;
+}
+
 /* ---------- past classes ---------- */
 let P=null, pastY=null;
 const prid=t=>"pr-"+t.replace(/\./g,"-");
 const curSym=c=>c==="USD"?"US$":"C$";
 function pastYear(y){
-  pastY=y;
+  pastY=y; document.querySelector("#past > section").hidden=false;
   const years=Object.keys(P.classes).map(Number).sort((a,b)=>b-a);
   document.getElementById("past-years").innerHTML=years.map(v=>`<button type="button" id="py-${v}" aria-pressed="${v===y}">${v}${P.hypo&&P.hypo[v]?"*":""}</button>`).join("");
   document.querySelectorAll("#past-years button").forEach(b=>b.onclick=()=>{location.hash="y-"+b.id.slice(3);});
@@ -976,7 +1014,8 @@ function pastYear(y){
 function openPast(t,scroll){
   const c=P.co[t]; if(!c) return;
   const y=c.rel?c.rel.year:Math.max(...c.appear.map(a=>a[0]));
-  if(pastY!==y) pastYear(y);
+  const hy=!!(P.hypo&&P.hypo[y]); document.querySelector("#past > section").hidden=hy;
+  if(!hy&&pastY!==y) pastYear(y);
   const cs=curSym(c.q&&c.q.cur), q=c.q||{}, el=document.getElementById("pr");
   const sec=(n,title,body)=>`<section class="rp-sec"><span class="n">${String(n).padStart(2,"0")}</span><div class="c"><h3>${title}</h3>${body}</div></section>`;
   const list=a=>`<ul>${(a||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
@@ -1009,7 +1048,7 @@ function openPast(t,scroll){
   <div class="extra"><div><h4>Management and governance</h4><p>${esc(c.mgmt)}</p></div></div>
   <div class="rp-nav"><button type="button" id="pr-back">&larr; Back to the ${y} class</button></div>`;
   el.hidden=false;
-  document.getElementById("pr-back").onclick=()=>{location.hash="y-"+y;};
+  document.getElementById("pr-back").onclick=()=>{location.hash=(P.hypo&&P.hypo[y]?"h-":"y-")+y;};
   drawPastChart(t);
   if(scroll) el.scrollIntoView();
 }
