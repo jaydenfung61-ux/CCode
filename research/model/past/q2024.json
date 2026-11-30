@@ -1,0 +1,203 @@
+{
+"ATH": {
+"sym": "ATH.TO",
+"uuid": "14470438-1645-4422-05f5-9fa345051f24",
+"cur": "CAD",
+"p": 11.52,
+"hi": 12.86,
+"lo": 6.22,
+"pe": 22.45,
+"eps": 0.51,
+"y": 0.0,
+"sh": 479.4,
+"note": "Cenovus agreed to buy Athabasca for C$12.00 a share in cash; closing expected December 2026."
+},
+"IPCO": {
+"sym": "IPCO.TO",
+"uuid": "41232e6c-1b45-4112-0d3d-45873e4d131c",
+"cur": "CAD",
+"p": 36.64,
+"hi": 40.93,
+"lo": 23.26,
+"pe": 36.21,
+"eps": 0.98,
+"y": 0.0,
+"sh": 111.52
+},
+"CMG": {
+"sym": "CMG.TO",
+"uuid": "480d2b15-0900-48b2-0bcd-7d859a6b1cbc",
+"cur": "CAD",
+"p": 4.2,
+"hi": 5.62,
+"lo": 3.4,
+"pe": null,
+"eps": -0.23,
+"y": 0.98,
+"sh": 77.99
+},
+"MATR": {
+"sym": "MATR.TO",
+"uuid": "2927100d-7e9e-4942-004b-01774050144a",
+"cur": "CAD",
+"p": 18.06,
+"hi": 22.39,
+"lo": 7.48,
+"pe": null,
+"eps": -1.09,
+"y": 0.0,
+"sh": 61.31
+},
+"IMO": {
+"sym": "IMO.TO",
+"uuid": "3009326c-0a2b-40a2-0e7d-24a15e5e27ac",
+"cur": "CAD",
+"p": 170.3,
+"hi": 194.17,
+"lo": 114.75,
+"pe": 12.97,
+"eps": 12.81,
+"y": 2.09,
+"sh": 472.01
+},
+"CNQ": {
+"sym": "CNQ.TO",
+"uuid": "1a283835-094a-4a02-088d-9b880b48080c",
+"cur": "CAD",
+"p": 66.38,
+"hi": 78.6,
+"lo": 41.675,
+"pe": 9.3,
+"eps": 6.96,
+"y": 3.86,
+"sh": 2035.13,
+"note": "History adjusted for the June 2024 two-for-one split."
+},
+"PHX": {
+"sym": "PHX.TO",
+"uuid": "4e33044e-14a3-4e42-03be-ab870c330b4f",
+"cur": "CAD",
+"p": 10.55,
+"hi": 14.17,
+"lo": 7.2,
+"pe": 9.51,
+"eps": 1.06,
+"y": 7.94,
+"sh": 45.78
+},
+"OBE": {
+"sym": "OBE.TO",
+"uuid": "462d1113-180b-46b2-0dcd-20814b4d0cbc",
+"cur": "CAD",
+"p": 12.46,
+"hi": 19.83,
+"lo": 7.65,
+"pe": 27.02,
+"eps": 0.45,
+"y": 0.0,
+"sh": 65.8
+},
+"CVE": {
+"sym": "CVE.TO",
+"uuid": "37374811-25ba-4702-0c61-128e004c0600",
+"cur": "CAD",
+"p": 39.3,
+"hi": 47.455,
+"lo": 21.62,
+"pe": 8.04,
+"eps": 4.78,
+"y": 2.29,
+"sh": 1807.32
+},
+"TECK.B": {
+"sym": "TECK.B.TO",
+"uuid": "5d27624c-232f-4d52-0599-218209250958",
+"cur": "CAD",
+"p": 76.92,
+"hi": 99.91,
+"lo": 58.62,
+"pe": 14.14,
+"eps": 5.19,
+"y": 0.68,
+"sh": 483.4,
+"note": "Merger with Anglo American (to form Anglo Teck) pending; shareholder votes reported for December 9, 2026."
+},
+"OLY": {
+"sym": "OLY.TO",
+"uuid": "5e04042a-0bb8-4e02-0ba8-1d89835b0a09",
+"cur": "CAD",
+"p": 104.21,
+"hi": 125.93,
+"lo": 86.65,
+"pe": 13.45,
+"eps": 7.73,
+"y": 5.77,
+"sh": 2.406
+},
+"DNG": {
+"sym": "DNG.TO",
+"uuid": "531f1f59-2279-4322-0ea8-2d98966e1a29",
+"cur": "CAD",
+"p": 5.85,
+"hi": 7.08,
+"lo": 4.24,
+"pe": 7.99,
+"eps": 0.7,
+"y": 2.86,
+"sh": 41.95
+},
+"SDE": {
+"sym": "SDE.TO",
+"uuid": "2d8c0502-1901-4d12-0ee3-21a2a15e0e12",
+"cur": "CAD",
+"p": 12.76,
+"hi": 15.13,
+"lo": 6.71,
+"pe": 34.91,
+"eps": 0.34,
+"y": 0.0,
+"sh": 205.67
+},
+"CJ": {
+"sym": "CJ.TO",
+"uuid": "0e385409-3b52-4e32-08ba-93960cb80b3b",
+"cur": "CAD",
+"p": 10.88,
+"hi": 13.69,
+"lo": 8.12,
+"pe": 17.39,
+"eps": 0.6,
+"y": 6.79,
+"sh": 175.8
+},
+"NVA": {
+"status": "acquired",
+"by": "Ovintiv",
+"closed": "2026-02-03",
+"terms": "C$18.00 cash or 0.344 Ovintiv shares, prorated about 50/50"
+},
+"MEG": {
+"status": "acquired",
+"by": "Cenovus Energy",
+"closed": "2025-11-13",
+"terms": "Cash plus 0.6275 Cenovus shares, about C$30 a share when agreed"
+},
+"SES": {
+"status": "acquired",
+"by": "GFL Environmental",
+"closed": "2026-09-01",
+"terms": "About 80% GFL shares and 20% cash; C$6.4B enterprise value"
+},
+"ARX": {
+"status": "acquired",
+"by": "Shell",
+"closed": "2026-09-02",
+"terms": "C$8.20 cash plus 0.40247 Shell shares"
+},
+"FIL": {
+"status": "acquired",
+"by": "BHP and Lundin Mining",
+"closed": "2025-01-15",
+"terms": "C$33.00 cash or 2.3578 Lundin Mining shares"
+}
+}

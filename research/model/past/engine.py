@@ -7,6 +7,7 @@ Each company entry is a dict. Valuation kinds:
   fcf  : fcf (2027E, m, val_cur), yld, nd, sh; bull/bear as (fcf, yld)
   prod : producer (gold): prod (Moz), aisc, tf, yld, nc (net cash US$m), sh, eps_ttm (quote cur), pe
   blend: list of two other valuation dicts, averaged
+  deal : pending cash takeover: px (deal price), bear (standalone value)
   nr   : not rated (reason in notes)
   acq  : acquired (no rating)
 All values convert to the quote currency (cur) for comparison with the price.
@@ -60,6 +61,9 @@ def value(v, cur):
         lines.append(f"Gold deck US$3,800 base, US$4,400 bull, US$3,300 bear.")
         lines.append(f"Sustaining FCF 2027E = {f(v['prod'],3)}Moz x (gold - AISC US${f(v['aisc'],0)}) x {v['tf']:.2f} after tax = US${f(b[0]/1e6,0)}M; at a {v['yld']*100:.1f}% yield plus net cash US${f(v['nc'],0)}M over {f(v['sh'],1)}M shares = {qs}{f(b[1])}.")
         lines.append(f"Earnings value: trailing EPS {qs}{f(v['eps_ttm'])} adjusted to the deck = {qs}{f(b[2])} x {v['pe']}x = {qs}{f(b[3])}. Target = average = {qs}{f(out['base'])}.")
+    elif k == "deal":
+        out = {"base": v["px"], "bull": v["px"], "bear": v["bear"]}
+        lines.append(f"Agreed takeover price {qs}{f(v['px'])} per share in cash. Bull case equals the deal price; bear case is a standalone value of {qs}{f(v['bear'])} if the deal fails.")
     elif k == "blend":
         parts = [value(p, cur) for p in v["parts"]]
         out = {s: sum(p[0][s] for p in parts) / len(parts) for s in ("base", "bull", "bear")}
