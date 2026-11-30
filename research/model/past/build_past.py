@@ -5,7 +5,7 @@ import engine, lists
 def load(mod):
     sp = importlib.util.spec_from_file_location(mod, os.path.join(D, mod + ".py")); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 
-out = {"classes": {}, "co": {}, "release": lists.RELEASE}
+out = {"classes": {}, "co": {}, "release": lists.RELEASE, "hypo": lists.HYPO}
 done_years = []
 for y in sorted(lists.L, reverse=True):
     if not os.path.exists(os.path.join(D, f"c{y}.py")): continue
@@ -18,13 +18,15 @@ for y in sorted(lists.L, reverse=True):
         h = H.get(t, {})
         r["hist"] = {"start": h.get("start"), "c": h.get("c", [])}
         rel = Rr.get(t); pk = h.get("peak")
-        if rel:
+        if rel and y in lists.HYPO:
+            r["rel"] = {"year": y, "price": rel[0], "peak": None, "peakWhen": None}
+        elif rel:
             peak = pk[0] if pk else rel[1]; when = pk[1] if pk else "release day"
             if rel[1] > peak: peak, when = rel[1], f"{lists.RELEASE[y]} (release day)"
             r["rel"] = {"year": y, "price": rel[0], "peak": peak, "peakWhen": when}
         else:
             r["rel"] = {"year": y, "price": None, "peak": pk[0] if pk else None, "peakWhen": pk[1] if pk else None}
-        r["histNote"] = h.get("note")
+        r["histNote"] = h.get("note") or ("Monthly price chart not loaded for hypothetical classes." if y in lists.HYPO else None)
         out["co"][t] = r
 
 for y in sorted(lists.L, reverse=True):

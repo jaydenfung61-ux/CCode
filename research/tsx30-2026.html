@@ -732,7 +732,7 @@ function route(){
   if(h.startsWith("s-")) h="r-"+h.slice(2);            /* links from the earlier version */
   if(!h||VIEWS.includes(h)){show(h||"today"); if(h==="reports"&&M&&!cur) openReport(D[0].t,false); if(h==="past"&&P) pastYear(pastY||2025); return;}
   if(ridToT[h]){show("reports"); if(M) openReport(ridToT[h],true); return;}
-  if(/^y-20(19|2[0-5])$/.test(h)){show("past"); if(P) pastYear(+h.slice(2)); return;}
+  if(/^y-20(1[5-9]|2[0-5])$/.test(h)){show("past"); if(P) pastYear(+h.slice(2)); return;}
   if(h.startsWith("pr-")){show("past"); if(P) openPast(h.slice(3).replace(/-/g,"."),true); return;}
   const el=document.getElementById(h), panel=el&&el.closest(".panel");
   show(panel?panel.id:"today"); if(el) el.scrollIntoView();
@@ -954,13 +954,14 @@ const curSym=c=>c==="USD"?"US$":"C$";
 function pastYear(y){
   pastY=y;
   const years=Object.keys(P.classes).map(Number).sort((a,b)=>b-a);
-  document.getElementById("past-years").innerHTML=years.map(v=>`<button type="button" id="py-${v}" aria-pressed="${v===y}">${v}</button>`).join("");
+  document.getElementById("past-years").innerHTML=years.map(v=>`<button type="button" id="py-${v}" aria-pressed="${v===y}">${v}${P.hypo&&P.hypo[v]?"*":""}</button>`).join("");
   document.querySelectorAll("#past-years button").forEach(b=>b.onclick=()=>{location.hash="y-"+b.id.slice(3);});
   const rows=P.classes[y];
   const done=rows.filter(r=>r.status!=="pending").length;
   const ups=rows.map(r=>{const c=P.co[r.t]; return c&&c.rel&&c.rel.price&&c.q&&c.q.p&&c.rel.year===y?c.q.p/c.rel.price-1:null;}).filter(v=>v!=null);
   const avg=ups.length?ups.reduce((a,b)=>a+b,0)/ups.length:null;
-  document.getElementById("past-summary").textContent=`${y} class, announced ${P.release[y]}. ${done} of 30 reports available${done<30?" (the rest are in progress)":""}.`+(avg!=null?` Average change from release-day close to Nov 27, 2026, for the ${ups.length} new reports with prices: ${(avg>0?"+":"")+fmt(avg*100,1)}%.`:"");
+  const hy=P.hypo&&P.hypo[y];
+  document.getElementById("past-summary").textContent=(hy?hy+" ":`${y} class, announced ${P.release[y]}. `)+`${done} of 30 reports available${done<30?" (the rest are in progress)":""}.`+(avg!=null?` Average change from ${hy?"the ranking-date":"release-day"} close to Nov 27, 2026, for the ${ups.length} new reports with prices: ${(avg>0?"+":"")+fmt(avg*100,1)}%.`:"");
   document.querySelector("#past-tbl tbody").innerHTML=rows.map(r=>{
     const c=P.co[r.t];
     if(r.status==="2026"){const d=byT[r.t]; return `<tr><td class="r num">${r.rank}</td><td class="mono"><a href="#${rid(r.t)}">${r.t}</a></td><td>${esc(r.name)}</td><td class="r num">${r.gain==null?"&ndash;":fmt(r.gain,0)+"%"}</td><td class="r num">&ndash;</td><td class="r num">${d?fmt(d.p):"&ndash;"}</td><td class="r">&ndash;</td><td class="r num">${d&&d.tgt!=null?fmt(d.tgt):"&ndash;"}</td><td>${d?pill(d.rating):""} <span class="tag">2026 report</span></td></tr>`;}
@@ -990,7 +991,7 @@ function openPast(t,scroll){
     <div><span class="k">Price Nov 27</span><span class="v">${q.p?cs+fmt(q.p):"n/a"}</span></div>
     <div><span class="k">Target</span><span class="v">${c.tgt==null?"n/a":cs+fmt(c.tgt)}</span></div>
     <div><span class="k">Upside</span><span class="v ${c.up==null?"":(c.up<0?"neg":"pos")}">${pct(c.up)}</span></div>
-    <div><span class="k">Release-day close (${rel.year})</span><span class="v">${rel.price?cs+fmt(rel.price):"n/a"}</span></div>
+    <div><span class="k">${P.hypo&&P.hypo[rel.year]?"Ranking-date close":"Release-day close"} (${rel.year})</span><span class="v">${rel.price?cs+fmt(rel.price):"n/a"}</span></div>
     <div><span class="k">Peak before release</span><span class="v">${rel.peak?cs+fmt(rel.peak):"n/a"}</span></div>
     <div><span class="k">Peak date</span><span class="v">${rel.peakWhen?esc(rel.peakWhen):"n/a"}</span></div>
     <div><span class="k">Since release</span><span class="v ${since==null?"":(since<0?"neg":"pos")}">${pct(since)}</span></div>
