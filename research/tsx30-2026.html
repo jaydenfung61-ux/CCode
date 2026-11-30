@@ -78,6 +78,15 @@ td a{text-decoration:none;font-weight:600}
 .pos{color:var(--good)}
 .since{font-size:14px;border-left:3px solid var(--accent);padding:2px 0 2px 12px}
 .since b{font-weight:600}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs a{display:flex;flex-direction:column;gap:2px;padding:10px 18px 12px;text-decoration:none;color:var(--muted);font:600 15px var(--f-display);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a span{font:400 12px var(--f-mono);color:var(--muted)}
+.tabs a:hover{color:var(--fg)}
+.tabs a[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{display:flex;flex-direction:column;gap:44px}
+.panel[hidden]{display:none}
+td.note{white-space:normal;min-width:320px;max-width:520px;font-size:13px;color:var(--muted)}
 .cards{display:flex;flex-direction:column;gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
 .card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -116,6 +125,13 @@ td a{text-decoration:none;font-weight:600}
   <p class="disclaimer">This is research for discussion, not personalized investment advice. Stances are relative views based on public information, trailing figures and the current setup. They are not price targets. Trailing P/E and EPS come from the quote feed and can be distorted by impairments or one-time gains, which are flagged where they matter. Check filings before acting.</p>
 </header>
 
+<nav class="tabs" role="tablist" aria-label="Report views">
+  <a role="tab" id="tab-today" href="#today" aria-controls="today" aria-selected="true">Today<span>Nov 27 prices</span></a>
+  <a role="tab" id="tab-pub" href="#at-publication" aria-controls="at-publication" aria-selected="false">At publication<span>Sep 9 baseline</span></a>
+</nav>
+
+<div class="panel" id="today" role="tabpanel" aria-labelledby="tab-today">
+
 <section>
   <h2>Where the market stands</h2>
   <div class="ctx">
@@ -134,7 +150,47 @@ td a{text-decoration:none;font-weight:600}
   </ul>
 </section>
 
-<section id="since-publication">
+
+
+<section>
+  <h2>Distance from 52-week high</h2>
+  <p class="muted">Each bar is the Nov 27 close versus the 52-week high. Colour shows the stance in this book.</p>
+  <div class="chartbox"><svg id="ddchart" role="img" aria-label="Bar chart of each stock's percentage below its 52-week high"></svg></div>
+</section>
+
+<section>
+  <h2>Screening table</h2>
+  <div class="controls" id="filters" role="group" aria-label="Filter by sector"></div>
+  <div class="tablebox">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="rank" class="r"><button type="button">Rank</button></th>
+        <th data-k="t"><button type="button">Ticker</button></th>
+        <th data-k="name"><button type="button">Company</button></th>
+        <th data-k="sector"><button type="button">Sector</button></th>
+        <th data-k="gain" class="r"><button type="button">3-yr gain</button></th>
+        <th data-k="p" class="r"><button type="button">Price</button></th>
+        <th data-k="mcap" class="r"><button type="button">Mkt cap</button></th>
+        <th data-k="off" class="r"><button type="button">Off high</button></th>
+        <th data-k="pe" class="r"><button type="button">P/E</button></th>
+        <th data-k="y" class="r"><button type="button">Yield</button></th>
+        <th data-k="stance"><button type="button">Stance</button></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="muted" style="font-size:13px">Market cap uses shares outstanding from the quote feed. For Telesat and Hammond Power that figure covers only the listed share class, so true equity value is higher. P/E shows a dash where trailing earnings are negative or nil.</p>
+</section>
+
+<section>
+  <h2>Company profiles</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+</div>
+
+<div class="panel" id="at-publication" role="tabpanel" aria-labelledby="tab-pub" hidden>
+<section>
   <h2>Since the list was published</h2>
   <p>TMX announced the 2026 TSX30 on September 9, 2026. This section treats that day's close as the entry price and measures each stock to the November 27 close. It answers a simple question: what happened to an investor who bought the list on the day it came out?</p>
   <div class="tiles">
@@ -161,41 +217,25 @@ td a{text-decoration:none;font-weight:600}
 </section>
 
 <section>
-  <h2>Distance from 52-week high</h2>
-  <p class="muted">Each bar is the Nov 27 close versus the 52-week high. Colour shows the stance in this book.</p>
-  <div class="chartbox"><svg id="ddchart" role="img" aria-label="Bar chart of each stock's percentage below its 52-week high"></svg></div>
-</section>
-
-<section>
-  <h2>Screening table</h2>
-  <div class="controls" id="filters" role="group" aria-label="Filter by sector"></div>
+  <h2>Publication-day table</h2>
+  <p class="muted">Every name priced at the Sep 9 close, the day TMX announced the list, against the Nov 27 close. Select a column heading to sort. Select a ticker to open its full profile on the Today tab.</p>
   <div class="tablebox">
-    <table id="tbl">
+    <table id="pubtbl">
       <thead><tr>
         <th data-k="rank" class="r"><button type="button">Rank</button></th>
         <th data-k="t"><button type="button">Ticker</button></th>
         <th data-k="name"><button type="button">Company</button></th>
         <th data-k="sector"><button type="button">Sector</button></th>
-        <th data-k="gain" class="r"><button type="button">3-yr gain</button></th>
         <th data-k="pub" class="r"><button type="button">Sep 9</button></th>
         <th data-k="p" class="r"><button type="button">Nov 27</button></th>
         <th data-k="sp" class="r"><button type="button">Since pub.</button></th>
-        <th data-k="mcap" class="r"><button type="button">Mkt cap</button></th>
-        <th data-k="off" class="r"><button type="button">Off high</button></th>
-        <th data-k="pe" class="r"><button type="button">P/E</button></th>
-        <th data-k="y" class="r"><button type="button">Yield</button></th>
-        <th data-k="stance"><button type="button">Stance</button></th>
+        <th data-k="spNote"><button type="button">What happened</button></th>
       </tr></thead>
       <tbody></tbody>
     </table>
   </div>
-  <p class="muted" style="font-size:13px">Market cap uses shares outstanding from the quote feed. For Telesat and Hammond Power that figure covers only the listed share class, so true equity value is higher. P/E shows a dash where trailing earnings are negative or nil.</p>
 </section>
-
-<section>
-  <h2>Company profiles</h2>
-  <div class="cards" id="cards"></div>
-</section>
+</div>
 
 <section>
   <h2>Sources</h2>
@@ -496,13 +536,42 @@ function table(){
     return (typeof av==="string"?av.localeCompare(bv):av-bv)*sortDir;});
   document.querySelector("#tbl tbody").innerHTML=rows.map(d=>`<tr>
     <td class="r num">${d.rank}</td><td class="mono"><a href="#${id(d.t)}">${d.t}</a></td><td>${esc(d.name)}</td><td>${esc(d.sector)}</td>
-    <td class="r num">${fmt(d.gain,0)}%</td><td class="r num">${fmt(d.pub)}</td><td class="r num">${fmt(d.p)}</td><td class="r num ${d.sp<0?"neg":"pos"}">${d.sp>0?"+":""}${fmt(d.sp,1)}%</td><td class="r num">${fmt(d.mcap,2)}B</td>
+    <td class="r num">${fmt(d.gain,0)}%</td><td class="r num">${fmt(d.p)}</td><td class="r num">${fmt(d.mcap,2)}B</td>
     <td class="r num neg">${fmt(d.off,1)}%</td><td class="r num">${d.pe?fmt(d.pe,1)+"x":"&ndash;"}</td>
     <td class="r num">${d.y?fmt(d.y,2)+"%":"&ndash;"}</td><td><span class="pill s-${d.stance}">${d.stance}</span></td></tr>`).join("");
   document.querySelectorAll("#tbl th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sortK?(sortDir>0?"ascending":"descending"):"none"));
 }
 document.querySelectorAll("#tbl th").forEach(th=>th.querySelector("button").onclick=()=>{
   const k=th.dataset.k; if(k===sortK)sortDir*=-1; else{sortK=k;sortDir=1;} table();});
+
+/* publication-day table */
+let pK="sp",pDir=-1;
+function pubtable(){
+  const rows=[...D].sort((a,b)=>{const av=a[pK],bv=b[pK];return (typeof av==="string"?av.localeCompare(bv):av-bv)*pDir;});
+  document.querySelector("#pubtbl tbody").innerHTML=rows.map(d=>`<tr>
+    <td class="r num">${d.rank}</td><td class="mono"><a href="#${id(d.t)}">${d.t}</a></td><td>${esc(d.name)}</td><td>${esc(d.sector)}</td>
+    <td class="r num">${fmt(d.pub)}</td><td class="r num">${fmt(d.p)}</td>
+    <td class="r num ${d.sp<0?"neg":"pos"}">${d.sp>0?"+":""}${fmt(d.sp,1)}%</td><td class="note">${esc(d.spNote)}</td></tr>`).join("");
+  document.querySelectorAll("#pubtbl th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===pK?(pDir>0?"ascending":"descending"):"none"));
+}
+document.querySelectorAll("#pubtbl th").forEach(th=>th.querySelector("button").onclick=()=>{
+  const k=th.dataset.k; if(k===pK)pDir*=-1; else{pK=k;pDir=(k==="sp"?-1:1);} pubtable();});
+
+/* tabs: #today and #at-publication; any other hash opens the panel holding that element */
+const VIEWS=["today","at-publication"];
+function show(v){
+  VIEWS.forEach(x=>{document.getElementById(x).hidden=(x!==v);});
+  document.getElementById("tab-today").setAttribute("aria-selected",String(v==="today"));
+  document.getElementById("tab-pub").setAttribute("aria-selected",String(v==="at-publication"));
+}
+function route(){
+  const h=location.hash.slice(1);
+  if(!h||VIEWS.includes(h)){show(h||"today");return;}
+  const el=document.getElementById(h), panel=el&&el.closest(".panel");
+  show(panel?panel.id:"today");
+  if(el) el.scrollIntoView();
+}
+window.addEventListener("hashchange",route);
 
 /* cards */
 function cards(){
@@ -511,9 +580,7 @@ function cards(){
     <span class="pill s-${d.stance}">${d.stance}</span></div>
     <div class="stats">
       <div class="stat"><span class="k">3-yr gain</span><span class="v">${fmt(d.gain,0)}%</span></div>
-      <div class="stat"><span class="k">Sep 9 close</span><span class="v">$${fmt(d.pub)}</span></div>
-      <div class="stat"><span class="k">Nov 27 close</span><span class="v">$${fmt(d.p)}</span></div>
-      <div class="stat"><span class="k">Since Sep 9</span><span class="v ${d.sp<0?"neg":"pos"}">${d.sp>0?"+":""}${fmt(d.sp,1)}%</span></div>
+      <div class="stat"><span class="k">Price</span><span class="v">$${fmt(d.p)}</span></div>
       <div class="stat"><span class="k">Mkt cap</span><span class="v">$${fmt(d.mcap,2)}B</span></div>
       <div class="stat"><span class="k">Off high</span><span class="v neg">${fmt(d.off,1)}%</span></div>
       <div class="stat"><span class="k">Trailing P/E</span><span class="v">${d.pe?fmt(d.pe,1)+"x":"n/m"}</span></div>
@@ -527,12 +594,11 @@ function cards(){
       <div><h4>Where it stands now</h4><p>${esc(d.now)}</p></div>
       <div><h4>Key risks</h4><p>${esc(d.risk)}</p></div>
     </div>
-    <p class="since"><b>Since publication:</b> ${esc(d.spNote)}</p>
     <p class="watch"><b>What to watch:</b> ${esc(d.watch)}</p>
   </article>`).join("");
 }
 const charts=()=>{chart();pubchart();};
-filters();table();cards();charts();
+filters();table();pubtable();cards();charts();route();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change",charts);
 new MutationObserver(charts).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 </script>
