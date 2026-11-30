@@ -1,0 +1,20 @@
+{
+"TVK":{"sym":"TVK.TO","uuid":"15213368-1149-4512-0c4d-b6946c4c241c","cur":"CAD","p":109.54,"hi":175.2,"lo":95,"pe":25.31,"eps":4.19,"y":0.75,"sh":21.686},
+"PRL":{"sym":"PRL.TO","uuid":"430c244d-1b97-4312-009d-39990060091c","cur":"CAD","p":25.72,"hi":31.06,"lo":17.24,"pe":12.39,"eps":2.04,"y":4.27,"sh":39.422},
+"GLXY":{"sym":"GLXY","uuid":"22050751-1e91-4272-0c9d-c7919f5c197c","cur":"USD","p":11.87,"hi":36.1,"lo":10.92,"pe":null,"eps":-1.03,"y":0,"sh":189.14,"note":"Moved from the TSX to Nasdaq (GLXY) in 2025 as Galaxy Digital Inc."},
+"BBD.B":{"sym":"BBD.B.TO","uuid":"65154945-1a6e-4502-0999-6d9820491908","cur":"CAD","p":311.32,"hi":377.77,"lo":206.44,"pe":21.74,"eps":13.42,"y":0,"sh":87.081},
+"AII":{"sym":"ALM","uuid":"09375a9d-0220-4912-0fc6-0419074f1c17","cur":"USD","p":7.35,"hi":24.41,"lo":6.14,"pe":19.94,"eps":0.34,"y":0,"sh":284.969,"note":"Now listed on Nasdaq as ALM; no longer quoted on the TSX in this data feed."},
+"NGD":{"status":"acquired","by":"Coeur Mining","closed":"2026-03-20","terms":"0.4959 Coeur shares per New Gold share"},
+"TXG":{"sym":"TXR.TO","uuid":"15370048-1347-4572-0d47-6092694d0476","cur":"CAD","p":70.53,"hi":78.78,"lo":58.555,"pe":6.61,"eps":9.75,"y":0.99,"sh":90.251,"note":"Renamed Torex Resources; trades as TXR."},
+"ATRL":{"sym":"ATRL.TO","uuid":"7d251403-05ae-4d42-06fc-53669b860f4d","cur":"CAD","p":89.64,"hi":106.82,"lo":79.16,"pe":26.94,"eps":3.22,"y":0.09,"sh":157.425},
+"VHI":{"sym":"VHI.TO","uuid":"25367d48-150b-4532-06f9-b58317460f38","cur":"CAD","p":6.38,"hi":9.77,"lo":5.94,"pe":47.38,"eps":0.12,"y":0,"sh":63.414},
+"AGI":{"sym":"AGI.TO","uuid":"721e5c67-1669-4272-04e9-299f21541e78","cur":"CAD","p":39.77,"hi":75.78,"lo":34.39,"pe":10.44,"eps":3.58,"y":0.4,"sh":418.561},
+"SHOP":{"sym":"SHOP.TO","uuid":"2f3f471c-13b4-4f62-0091-b8a46f400960","cur":"CAD","p":202.9,"hi":255.95,"lo":129.01,"pe":82.11,"eps":2.31,"y":0,"sh":1208.457},
+"OLA":{"status":"acquired","by":"Equinox Gold","closed":"2026-07-31","terms":"1 Equinox share plus nominal cash per Orla share"},
+"CCO":{"sym":"CCO.TO","uuid":"2c335700-2002-4c12-0991-ab898e590910","cur":"CAD","p":91.19,"hi":182.72,"lo":80.83,"pe":90.13,"eps":0.97,"y":0.27,"sh":435.533},
+"FFH":{"sym":"FFH.TO","uuid":"0d981c00-2e6f-4d02-0ec4-2b956f6e2c05","cur":"CAD","p":2696.76,"hi":2788.03,"lo":2066.16,"pe":12.51,"eps":213.78,"y":0.56,"sh":19.901},
+"CGG":{"sym":"CGG.TO","uuid":"2f291d51-1675-4f42-0cae-888a100c9a4f","cur":"CAD","p":27.36,"hi":48.99,"lo":21.28,"pe":11.71,"eps":2.16,"y":0,"sh":396.414},
+"ELD":{"sym":"ELD.TO","uuid":"76310034-0093-4622-0348-5f8227532429","cur":"CAD","p":43.21,"hi":69.46,"lo":35.34,"pe":9.17,"eps":4.29,"y":0.69,"sh":261.32},
+"GAU":{"sym":"GAU.TO","uuid":"0633d396-0c85-4682-0c96-1d48024c0987","cur":"CAD","p":2.89,"hi":4.91,"lo":2.345,"pe":3.32,"eps":0.815,"y":0,"sh":262.054},
+"TKO":{"sym":"TKO.TO","uuid":"15513210-1041-4592-05e5-c88a27051e94","cur":"CAD","p":8.65,"hi":13.6,"lo":6.96,"pe":38.43,"eps":0.21,"y":0,"sh":366.776}
+}
