@@ -8,11 +8,12 @@ import json, sys
 
 FX = 1.43            # CAD per USD, from CLS NYSE US$203.24 vs TSX C$290.26 (Nov 27, 2026)
 DECKS = {
-    "base": dict(au=3800, ag=46, cu=5.00, brent=85),
-    "bull": dict(au=4400, ag=60, cu=5.75, brent=100),
-    "bear": dict(au=3300, ag=38, cu=4.25, brent=70),
+    "base": dict(au=3800, ag=46, cu=6.00, brent=85),
+    "bull": dict(au=4400, ag=60, cu=6.75, brent=100),
+    "bear": dict(au=3300, ag=38, cu=5.25, brent=70),
+    "sep9": dict(au=4409, ag=66, cu=6.66, brent=97.8),   # spot on Sep 9, 2026 (TSX30 release)
 }
-TTM = dict(au=4150, ag=60, cu=5.40, brent=97)   # assumed trailing realized prices
+TTM = dict(au=4150, ag=60, cu=6.10, brent=97)   # assumed trailing realized prices
 LB_PER_T = 2204.62
 
 def cad(usd): return usd * FX
@@ -23,11 +24,13 @@ def rating(up):
     return "Hold"
 
 R = {}
+SEP9 = {}
 
-def put(t, price, base, bull, bear, method, fc, conf="Standard", spec=False, primary=""):
+def put(t, price, base, bull, bear, method, fc, conf="Standard", spec=False, primary="", sep9=None):
+    sep9 = base if sep9 is None else max(sep9, 0)
     base, bull, bear = max(base, 0), max(bull, 0), max(bear, 0)
     up = base / price - 1
-    R[t] = dict(price=price, tgt=round(base, 2), bull=round(bull, 2), bear=round(bear, 2),
+    R[t] = dict(price=price, tgt=round(base, 2), bull=round(bull, 2), bear=round(bear, 2), sep9=round(sep9, 2),
                 up=round(up, 4), rating=rating(up), conf=conf, spec=spec,
                 method=method, fc=fc, primary=primary)
 
@@ -64,7 +67,7 @@ def producer(t, price, sh_m, prod_moz, aisc, tf, yld, net_cash_usd_m, eps_ttm_ca
         m.append("Trailing earnings are distorted, so the target uses the cash flow method only.")
     if extra_note: m.append(extra_note)
     if fc is None: fc = []
-    put(t, price, out["base"][0], out["bull"][0], out["bear"][0], m, fc, conf=conf,
+    put(t, price, out["base"][0], out["bull"][0], out["bear"][0], m, fc, conf=conf, sep9=out["sep9"][0],
         primary="Blend: P/E and FCF yield" if b[3] is not None else "FCF yield")
     return b
 
@@ -82,7 +85,7 @@ def developer(t, price, sh_m, nav_fn, risk, cash_usd_m, debt_usd_m, notes, fc, c
                  + (f" + cash {sym}{f(cash_usd_m,0)}M" if cash_usd_m else "")
                  + (f" - debt {sym}{f(debt_usd_m,0)}M" if debt_usd_m else "")
                  + f" = {sym}{f(b[2],0)}M equity, over {f(sh_m,1)}M shares = C${f(b[0])}."]
-    put(t, price, vals["base"][0], vals["bull"][0], vals["bear"][0], m, fc, conf=conf, spec=True,
+    put(t, price, vals["base"][0], vals["bull"][0], vals["bear"][0], m, fc, conf=conf, spec=True, sep9=vals["sep9"][0],
         primary="Risked NAV")
 
 # ======================= COMPANIES =======================
@@ -175,6 +178,7 @@ for k, d in DECKS.items():
     oko = (2200 + (d["au"] - 2500) / 1000 * 2000) * 1e6 * 0.90
     vals[k] = cad(tz + oko + 137e6) / 296.18e6, tz, oko
 b = vals["base"]
+SEP9["GMIN"] = vals["sep9"][0]
 put("GMIN", 46.88, b[0], vals["bull"][0], vals["bear"][0],
     ["Sum of parts. Tocantinzinho: 175koz x (gold - AISC US$1,591) x 0.70, valued at a 7.5% FCF yield = US$" + f(b[1]/1e6,0) + "M.",
      "Oko West: study after-tax NPV5 US$2.2B at US$2,500 and US$3.2B at US$3,000 (April 2025), so about US$2.0B per US$1,000/oz; re-priced to US$3,800 and risked at 0.90 (on schedule, first gold H2 2027) = US$" + f(b[2]/1e6,0) + "M.",
@@ -217,6 +221,7 @@ for k, d in DECKS.items():
     pe_v = (1.02 + d_eps) * 8
     vals[k] = (fcf_v + pe_v) / 2, fcf, fcf_v, 1.02 + d_eps, pe_v
 b = vals["base"]
+SEP9["APM"] = vals["sep9"][0]
 put("APM", 4.85, b[0], vals["bull"][0], vals["bear"][0],
     ["San Bartolomé buys ore at prices linked to silver, so only half of any silver price move reaches margin (my assumption).",
      f"2027E free cash flow assumed US$80M at the base deck (Q3 2026 alone was US$69.8M at much higher silver); valued at a 12% yield for Bolivia risk, plus net cash about US$22M = C${f(b[2])}.",
@@ -381,7 +386,8 @@ R["TSAT"] = dict(price=62.79, tgt=None, bull=None, bear=None, up=None, rating="N
 def vle(brent, mult):
     cfo = 374.4 + 8.0e6 * (brent - 97.4) * 0.5 / 1e6
     return cad(cfo * mult + 384.9) / 106.21, cfo
-b, bu, be = vle(85, 3.0), vle(100, 3.5), vle(70, 2.5)
+b, bu, be, s9 = vle(85, 3.0), vle(100, 3.5), vle(70, 2.5), vle(97.8, 3.0)
+SEP9["VLE"] = s9[0]
 put("VLE", 12.95, b[0], bu[0], be[0],
     ["Q3 2026 adjusted cash flow from operations US$93.6M at US$97.4/bbl realized; annualized US$374M.",
      f"2027E at US$85 Brent: 8.0M bbl/yr x price change x 0.5 (Thai tax and royalty take, my assumption) = US${f(b[1],0)}M.",
@@ -425,18 +431,20 @@ vals = {}
 for k, d in DECKS.items():
     d_eps = ((d["cu"] - TTM["cu"]) * 124e3 * LB_PER_T + (d["au"] - TTM["au"]) * 245e3) * 0.70 / 444.15e6
     eps27 = 1.71 + d_eps
-    vals[k] = cad(eps27) * {"base": 13, "bull": 15, "bear": 10}[k], eps27, d_eps
+    vals[k] = cad(eps27) * {"base": 13, "bull": 15, "bear": 10}.get(k, 13), eps27, d_eps
 b = vals["base"]
+SEP9["HBM"] = vals["sep9"][0]
 put("HBM", 26.46, b[0], vals["bull"][0], vals["bear"][0],
-    [f"Trailing EPS US$1.71. 2027E adjusts for copper at US$5.00/lb against an assumed US$5.40 trailing realized price (124kt copper) and gold at US$3,800 (245koz) = {f(b[2])}.",
+    [f"Trailing EPS US$1.71. 2027E adjusts for copper at US$6.00/lb against an assumed US$6.10 trailing realized price (124kt copper) and gold at US$3,800 (245koz) = {f(b[2])}.",
      f"2027E EPS = US${f(b[1])} = C${f(cad(b[1]))}; target P/E 13x (premium for Copper World growth) = C${f(b[0])}.",
-     "Copper prices in late November 2026 could not be confirmed, so the copper deck uses the company's own US$5.00/lb Copper World planning price. Bull: US$5.75 Cu at 15x. Bear: US$4.25 at 10x."],
+     "Copper futures were about US$6.00/lb in mid-November 2026 (a five-month low). Bull: US$6.75 at 15x. Bear: US$5.25 at 10x."],
     [["Copper production", "110-138kt (guided)", "~124kt", "Q3 30,152t"],
      ["Gold production", "217-272koz (guided)", "~245koz", "Q3 69,513 oz"],
      ["Cash cost", "US$(0.55)-(0.35)/lb (guided)", "", "Negative after by-product credits"],
      ["Copper World", "Investment decision approved", "Construction", "First production H2 2029; capex ~US$2.1B"]],
     primary="P/E on 2027E")
 
+for _t, _v in SEP9.items(): R[_t]["sep9"] = round(max(_v, 0), 2)
 json.dump(R, open(sys.argv[1], "w"), indent=1)
 for t, r in R.items():
     print(f"{t:6} px {r['price']:7.2f}  tgt {str(r['tgt']):>8}  "

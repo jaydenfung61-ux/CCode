@@ -102,7 +102,7 @@ T["BDT"] = dict(
 
 T["FDY"] = dict(
  thesis=["Copper Creek is a large U.S. copper resource, which carries strategic value under domestic supply policy.",
-         "The latest economics are a 2023 PEA with a 15.6% IRR. Even re-priced to US$5.00 copper, risked value sits well below the share price.",
+         "The latest economics are a 2023 PEA with a 15.6% IRR. Even re-priced to US$6.00 copper, risked value sits about a quarter below the share price.",
          "The market is paying for an updated study and resource growth that have not been published."],
  fin="Pre-revenue. Q1 2026 net loss about C$9.9M. The 2023 PEA shows US$798M initial capex and life-of-mine AISC of US$1.85/lb. Cash not found.",
  catalysts=[["Not dated", "Updated economic study"], ["2027", "Drill results"], ["Any time", "Copper price and U.S. policy"]],
