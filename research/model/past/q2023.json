@@ -1,0 +1,214 @@
+{
+"POU": {
+"sym": "POU.TO",
+"uuid": "2d3a0c6c-b7a2-4d12-0ebb-1087574e0b1a",
+"cur": "CAD",
+"p": 31.36,
+"hi": 35.32,
+"lo": 21.69,
+"pe": null,
+"eps": -1.55,
+"y": 1.98,
+"sh": 146.4,
+"note": "History is not adjusted for the special distribution paid in early 2025."
+},
+"BIR": {
+"sym": "BIR.TO",
+"uuid": "08454731-193c-4892-0930-30829b591391",
+"cur": "CAD",
+"p": 6.8,
+"hi": 8.19,
+"lo": 5.72,
+"pe": 19.63,
+"eps": 0.35,
+"y": 1.75,
+"sh": 274.45
+},
+"CS": {
+"sym": "CS.TO",
+"uuid": "3f845231-041e-4f02-0822-5f2d66480203",
+"cur": "CAD",
+"p": 8.68,
+"hi": 18.04,
+"lo": 7.55,
+"pe": 58.36,
+"eps": 0.137,
+"y": 0.0,
+"sh": 766.25
+},
+"PEY": {
+"sym": "PEY.TO",
+"uuid": "30150588-0639-4082-0ef6-293a016e1f87",
+"cur": "CAD",
+"p": 24.84,
+"hi": 29.22,
+"lo": 21.0,
+"pe": 8.95,
+"eps": 2.75,
+"y": 6.34,
+"sh": 206.56
+},
+"TOU": {
+"sym": "TOU.TO",
+"uuid": "1f47101b-111d-4f92-08a0-1f9e29480a91",
+"cur": "CAD",
+"p": 64.22,
+"hi": 70.57,
+"lo": 57.95,
+"pe": 12.95,
+"eps": 4.88,
+"y": 3.32,
+"sh": 387.57
+},
+"BTE": {
+"sym": "BTE.TO",
+"uuid": "7e1f1b40-ad8a-4e42-002b-27530360024a",
+"cur": "CAD",
+"p": 5.7,
+"hi": 7.865,
+"lo": 4.075,
+"pe": null,
+"eps": -0.09,
+"y": 1.61,
+"sh": 675.2
+},
+"AYA": {
+"sym": "AYA.TO",
+"uuid": "19292219-758c-4972-074b-162c5d47047a",
+"cur": "CAD",
+"p": 32.23,
+"hi": 43.12,
+"lo": 16.59,
+"pe": 25.87,
+"eps": 1.09,
+"y": 0.0,
+"sh": 144.2
+},
+"AAV": {
+"sym": "AAV.TO",
+"uuid": "4334205b-08ba-4372-09a9-9a9c02190a78",
+"cur": "CAD",
+"p": 13.45,
+"hi": 13.58,
+"lo": 9.185,
+"pe": 16.07,
+"eps": 0.83,
+"y": 0.0,
+"sh": 161.8,
+"note": "Canadian Natural agreed on November 16, 2026 to buy Advantage for C$13.55 a share in cash."
+},
+"WCP": {
+"sym": "WCP.TO",
+"uuid": "5d001065-14a7-4d02-0518-9e9b11652109",
+"cur": "CAD",
+"p": 16.47,
+"hi": 20.79,
+"lo": 10.65,
+"pe": 12.3,
+"eps": 1.31,
+"y": 4.6,
+"sh": 1213.9
+},
+"GLO": {
+"sym": "GLO.TO",
+"uuid": "700a1425-1689-4042-049b-2da4a354094a",
+"cur": "CAD",
+"p": 0.33,
+"hi": 1.03,
+"lo": 0.255,
+"pe": null,
+"eps": 0.02,
+"y": 0.0,
+"sh": 490.28
+},
+"FRU": {
+"sym": "FRU.TO",
+"uuid": "402d1b28-0114-4032-064d-7b89a846143c",
+"cur": "CAD",
+"p": 16.8,
+"hi": 18.22,
+"lo": 14.57,
+"pe": 18.81,
+"eps": 0.88,
+"y": 6.53,
+"sh": 163.96
+},
+"TCW": {
+"sym": "TCW.TO",
+"uuid": "76a20f44-1082-4662-0a42-6916a65a0463",
+"cur": "CAD",
+"p": 6.41,
+"hi": 8.4,
+"lo": 5.53,
+"pe": 11.43,
+"eps": 0.53,
+"y": 3.63,
+"sh": 202.47
+},
+"TOT": {
+"sym": "TOT.TO",
+"uuid": "1b6f134b-0d11-4b02-0b44-13921d6b0405",
+"cur": "CAD",
+"p": 36.74,
+"hi": 40.64,
+"lo": 14.05,
+"pe": null,
+"eps": -1.38,
+"y": 1.39,
+"sh": 36.3
+},
+"OVV": {
+"sym": "OVV.TO",
+"uuid": "1370245a-203b-4322-0424-afa172447225",
+"cur": "CAD",
+"p": 88.73,
+"hi": 103.31,
+"lo": 50.93,
+"pe": 12.21,
+"eps": 7.11,
+"y": 1.94,
+"sh": 268.71
+},
+"BDI": {
+"sym": "BDI.TO",
+"uuid": "0c390135-0841-4c22-0068-77a229400629",
+"cur": "CAD",
+"p": 20.84,
+"hi": 23.14,
+"lo": 13.82,
+"pe": 60.09,
+"eps": 0.34,
+"y": 1.08,
+"sh": 68.93
+},
+"AKE": {
+"status": "acquired",
+"by": "Arcadium Lithium, then Rio Tinto",
+"closed": "2025-03-06",
+"terms": "1 Arcadium share per Allkem share (Jan 2024); Rio Tinto then paid US$5.85 cash per Arcadium share"
+},
+"STLC": {
+"status": "acquired",
+"by": "Cleveland-Cliffs",
+"closed": "2024-11-01",
+"terms": "C$60.00 cash plus 0.454 Cleveland-Cliffs shares"
+},
+"HWX": {
+"status": "acquired",
+"by": "Tamarack Valley Energy",
+"closed": "2026-11-19",
+"terms": "1 Tamarack share plus Tributary Exploration shares and warrants"
+},
+"ERF": {
+"status": "acquired",
+"by": "Chord Energy",
+"closed": "2024-05-31",
+"terms": "0.10125 Chord shares plus US$1.84 cash"
+},
+"CPG": {
+"status": "acquired",
+"by": "Whitecap Resources (as Veren)",
+"closed": "2025-05-12",
+"terms": "Renamed Veren in 2024; 1.05 Whitecap shares per Veren share"
+}
+}
