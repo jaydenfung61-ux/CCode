@@ -305,7 +305,13 @@ table.plain{min-width:0}
 <div class="panel" id="pre2019" role="tabpanel" aria-labelledby="tab-pre" hidden>
 <section>
   <h2>Before 2019: hypothetical lists</h2>
-  <p>The TSX30 began in 2019. These lists apply its test to 2009 through 2018: TSX stocks ranked by share price gain over the three years to the end of June of the list year, keeping only companies worth at least C$1B at the end of the window. Prices are split-adjusted monthly closes; gains are price only, without dividends.</p>
+  <p>The TSX30 began in 2019. These lists apply TMX's published TSX30 rules to 2009 through 2018, ranking stocks by share price gain over the three years ending June 30 of the list year. To qualify, a company must:</p>
+  <ul class="small">
+    <li>be an operating business listed on TSX on June 30 of the list year;</li>
+    <li>have at least 3 years of listing history (a TSX Venture graduate needs 3 years combined, with at least 1 year on TSX);</li>
+    <li>have closed at $0.50 or more, with a market cap of at least $75 million, on June 30 three years earlier (the start of the window).</li>
+  </ul>
+  <p>Approximations: TMX ranks every qualifying TSX stock using dividend-adjusted prices from S&amp;P Capital IQ. These lists use about 80 screened companies and split-adjusted Questrade prices without dividends, so they are an approximation of what TMX would have published.</p>
   <div class="controls" id="pre-years" role="group" aria-label="Choose a list year"></div>
   <p class="muted small" id="pre-summary"></p>
   <div class="tablebox"><table id="pre-tbl"><thead><tr>
@@ -313,11 +319,12 @@ table.plain{min-width:0}
   <h3>Limits</h3>
   <ul class="small">
     <li>Companies later acquired or delisted have no price history in this data and are missing. Likely winners left out include Kirkland Lake Gold, Aphria, Norbord, The Stars Group (Amaya), Concordia, Catamaran and Home Capital. Boyd Group, Canadian Pacific and Thomson Reuters also have no history for these years.</li>
-    <li>About 70 likely winners were screened, not every TSX stock, so some mid-sized companies that crossed C$1B may be missing, mainly near the bottom of the 2016 and 2017 lists.</li>
-    <li>Market caps at the end of each window are estimates. Excluded as under C$1B: Cargojet (all years), MTY Food and Enghouse (2009 to 2017), New Flyer (2009 to 2015), Cascades (2016 and earlier), goeasy, Wesdome and NexGen (2018). For 2009 to 2014, also smaller then: Air Canada (to 2013), Constellation Software and CCL (2009 and 2010), WSP (to 2012), Stella-Jones (to 2012), Algonquin (to 2011), B2Gold (2009 and 2010), Premium Brands, Descartes, Richelieu and Interfor. AutoCanada (2015) sits at about C$1B and is kept.</li>
+    <li>About 80 likely winners were screened, not the roughly 500 stocks TMX ranks each year, so smaller companies that would have qualified may be missing.</li>
+    <li>Gains are price only; TMX's are dividend-adjusted, which lifts high-yield names (utilities, banks, income funds) relative to these lists.</li>
+    <li>Start-of-window tests applied: Cargojet was under $75 million until 2013, AutoCanada in 2009, and Wesdome closed under $0.50 in June 2013. Cronos closed under $0.50 in June 2015 and moved to TSX only in 2018; Canopy Growth had under 1 year on TSX in June 2017; MTY moved from TSX Venture to TSX in May 2010. Each is left off the affected lists. Start-date market caps are estimates from share counts at the time.</li>
     <li>Colliers and FirstService have a clean history only from their June 2015 split. Couche-Tard has no June 2012 price in this feed, so it is not ranked for 2015.</li>
     <li>2009 to 2014: the price feed has no history before 2010 or 2011 for several companies (CGI, Brookfield, Silver Wheaton, TransForce, Valeant, Silver Standard, Tourmaline, Parex), and Eldorado's early prices looked unreliable, so those names enter only when their data starts. Toromont's 2011 price reflects the Enerflex spin-off.</li>
-    <li>The 2009 and 2010 windows include the 2008 crash. Fewer than 35 screened companies passed the C$1B test, so those lists run down into losses; the ranking still shows which stocks held up best.</li>
+    <li>The 2009 and 2010 windows include the 2008 crash, so the bottom of those lists shows losses; the ranking shows which stocks held up best.</li>
     <li>Reports link where one exists: from a later class, the 2026 list, or the 2018 reports written for this tab.</li>
   </ul>
 </section>
@@ -984,7 +991,7 @@ function preYear(y){
     if(c){now=c.q&&c.q.p; link=`<a href="#${prid(t)}">Report</a> ${pill(c.rating)}`; nRep++;}
     else if(d){now=d.p; link=`<a href="#${rid(t)}">2026 report</a> ${pill(d.rating)}`; nRep++;}
     return `<tr><td class="r num">${rank}</td><td class="mono">${esc(t)}</td><td>${esc(name)}</td><td class="r num">${fmt(a)}</td><td class="r num">${fmt(b)}</td><td class="r num ${g<0?"neg":"pos"}">${fmt(g,0)}%</td><td class="r num">${now?fmt(now):"&ndash;"}</td><td>${link}</td></tr>`;}).join("");
-  document.getElementById("pre-summary").textContent=`Hypothetical ${y} list, June ${y-3} to June ${y}. ${P.pre.eligible[y]} screened companies passed the C$1B test; the top 30 are shown. ${nRep} of 30 have a report.`;
+  document.getElementById("pre-summary").textContent=`Hypothetical ${y} list, June ${y-3} to June ${y}. ${P.pre.eligible[y]} screened companies met the TSX30 tests; the top 30 are shown. ${nRep} of 30 have a report.`;
 }
 
 /* ---------- past classes ---------- */

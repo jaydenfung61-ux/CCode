@@ -224,3 +224,4 @@ dict(t="FNV", name="Franco-Nevada", sector="Materials", q=Q["FNV"], val=dict(kin
  risks=["Gold price.", "Cobre Panama.", "Premium valuation.", "Operator problems."],
  mgmt="Debt-free model with a long record of buying royalties at good prices." + NOMG),
 ]
+C=[c for c in C if c["t"] not in ("X","FNV")]  # dropped from the 2018 list under the TMX rules
