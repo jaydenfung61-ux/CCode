@@ -70,6 +70,14 @@ td a{text-decoration:none;font-weight:600}
 .s-Neutral{background:var(--warn-soft);color:var(--warn)}
 .s-Cautious{background:var(--bad-soft);color:var(--bad)}
 .neg{color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tiles div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.tiles .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tiles .v{font-family:var(--f-display);font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.tiles .n{font-size:13px;color:var(--muted)}
+.pos{color:var(--good)}
+.since{font-size:14px;border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.since b{font-weight:600}
 .cards{display:flex;flex-direction:column;gap:18px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:16px;scroll-margin-top:16px}
 .card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -100,6 +108,7 @@ td a{text-decoration:none;font-weight:600}
   <h1>TSX30 2026: all thirty names, five months later</h1>
   <p>The 2026 TSX30 ranks the thirty TSX companies with the best three-year dividend-adjusted share price gains to June 30, 2026. The list averaged 785%, the best since the program began in 2019, and 18 of the 30 are miners. This book profiles every name and asks the question that matters now: what is left after the run, given where the shares trade today.</p>
   <div class="meta">
+    <span>Publication baseline: TSX close, Sep 9, 2026</span>
     <span>Prices: TSX close, Nov 27, 2026 (CAD)</span>
     <span>Market data: Questrade quotes</span>
     <span>Prepared Nov 29, 2026</span>
@@ -125,6 +134,32 @@ td a{text-decoration:none;font-weight:600}
   </ul>
 </section>
 
+<section id="since-publication">
+  <h2>Since the list was published</h2>
+  <p>TMX announced the 2026 TSX30 on September 9, 2026. This section treats that day's close as the entry price and measures each stock to the November 27 close. It answers a simple question: what happened to an investor who bought the list on the day it came out?</p>
+  <div class="tiles">
+    <div><span class="k">TSX30, equal weight</span><span class="v neg">-19.2%</span><span class="n">Average of 30 stocks. Median -25.2%.</span></div>
+    <div><span class="k">TSX 60 ETF (XIU)</span><span class="v neg">-1.5%</span><span class="n">$53.00 to $52.19, price only.</span></div>
+    <div><span class="k">Stocks up since Sep 9</span><span class="v">5 of 30</span><span class="n">None of the five is a miner.</span></div>
+    <div><span class="k">$1,000 in each name</span><span class="v">$24,250</span><span class="n">$30,000 invested on Sep 9, about $5,750 lost by Nov 27.</span></div>
+  </div>
+  <div class="ctx">
+    <div><strong>Gold: about -14%</strong><span>Roughly US$4,409 on Sep 9 to about US$3,780 by Nov 18. Gold miners on the list fell 3% to 32%.</span></div>
+    <div><strong>Silver: about -30%</strong><span>Around US$66 in early September to about US$46 by Nov 18. Silver names fell 32% to 57%, up to nearly twice the metal's move.</span></div>
+    <div><strong>AI and growth names split</strong><span>Celestica (-37%) and Hut 8 (-44%) fell hard. Firan (+64%) and 5N Plus (+33%) rallied on earnings.</span></div>
+  </div>
+  <h3>What the publication-date view tells us</h3>
+  <ul class="takeaways">
+    <li>The list measures three years of gains to June 30. By the time it was announced on September 9, gold and silver were near their highs and the AI trade was crowded. Buying the list at publication lost about 19% in eleven weeks while the broad market was nearly flat.</li>
+    <li>The five gainers all had their own earnings news, independent of commodity prices: Firan Technology (+64%), 5N Plus (+33%), CES Energy (+8%), Bird Construction (+8%) and MDA Space (+5%).</li>
+    <li>Quality held up inside the gold group. Lundin Gold (-3%), Skeena (-9%), G Mining (-10%) and IAMGOLD (-13%) fell less than gold itself. Kinross (-32%) and Aris (-29%) fell about twice as much.</li>
+    <li>The worst results came from the names whose value rested on a future mine or a policy headline: Americas Gold and Silver (-57%), Trilogy Metals (-57%), Faraday (-40%) and AbraSilver (-39%).</li>
+    <li>The practical lesson is that the TSX30 is a backward-looking list. It is a useful universe to research, but buying it on announcement day has no built-in edge, and it carries heavy commodity concentration.</li>
+  </ul>
+  <h3>Return from Sep 9 close to Nov 27 close</h3>
+  <div class="chartbox"><svg id="pubchart" role="img" aria-label="Bar chart of each stock's return since the September 9 publication date, with the TSX 60 ETF shown as a reference line"></svg></div>
+</section>
+
 <section>
   <h2>Distance from 52-week high</h2>
   <p class="muted">Each bar is the Nov 27 close versus the 52-week high. Colour shows the stance in this book.</p>
@@ -142,7 +177,9 @@ td a{text-decoration:none;font-weight:600}
         <th data-k="name"><button type="button">Company</button></th>
         <th data-k="sector"><button type="button">Sector</button></th>
         <th data-k="gain" class="r"><button type="button">3-yr gain</button></th>
-        <th data-k="p" class="r"><button type="button">Price</button></th>
+        <th data-k="pub" class="r"><button type="button">Sep 9</button></th>
+        <th data-k="p" class="r"><button type="button">Nov 27</button></th>
+        <th data-k="sp" class="r"><button type="button">Since pub.</button></th>
         <th data-k="mcap" class="r"><button type="button">Mkt cap</button></th>
         <th data-k="off" class="r"><button type="button">Off high</button></th>
         <th data-k="pe" class="r"><button type="button">P/E</button></th>
@@ -166,6 +203,12 @@ td a{text-decoration:none;font-weight:600}
     <li><a href="https://investors.tmx.com/English/News--Events/news/news-details/2026/Toronto-Stock-Exchange-Announces-the-2026-TSX30-Recognizing-the-Companies-Scaling-into-Global-Leaders/default.aspx">TMX Group: Toronto Stock Exchange announces the 2026 TSX30</a></li>
     <li><a href="http://www.kitco.com/news/off-the-wire/2026-11-19/tsx-posts-longest-daily-losing-streak-2024-gold-selloff-deepens">Kitco / Reuters: TSX posts longest losing streak since 2024 as gold selloff deepens (Nov 19)</a></li>
     <li><a href="https://www.usagold.com/daily-precious-metals-market-report-november-18-2026/">USAGOLD: gold breaks below $3,800 as Fed hike odds lift the dollar (Nov 18)</a></li>
+    <li><a href="https://pricegold.net/2026/september/9/">Pricegold.net: gold price on September 9, 2026</a></li>
+    <li><a href="https://www.usagold.com/daily-precious-metals-market-report-september-7-2026/">USAGOLD: gold eases to $4,411, silver holds $66 (Sep 7)</a></li>
+    <li><a href="https://tradingeconomics.com/canada/stock-market/news/582504">Trading Economics: TSX closes lower on trade war and inflation concerns (Sep 9)</a></li>
+    <li><a href="https://www.newswire.ca/news-releases/5n-reports-third-quarter-of-2026-financial-results-839040791.html">5N Plus third quarter 2026 results</a></li>
+    <li><a href="https://www.marketbeat.com/instant-alerts/price-5n-plus-otcmkts-fplsf-shares-up-244-heres-why-2026-11-04/">MarketBeat: 5N Plus shares up 24.4%</a></li>
+    <li><a href="https://www.fool.com/quote/tsx/ftg/">Firan Technology Group quote and earnings summary</a></li>
     <li><a href="https://www.tikr.com/blog/celestica-lost-36-in-a-month-cibc-sees-101-upside-from-here">TIKR: Celestica lost 36% in a month</a></li>
     <li><a href="https://sec-api.io/insights/hut-8-hut-q3-2026-earnings-949-mw-of-ai-leases-26-6bn-contract-value-and-7-7bn-of-debt-sec-filing-analysis">sec-api: Hut 8 Q3 2026 filing analysis</a></li>
     <li><a href="https://stocktwits.com/news-articles/markets/equity/hut-stock-extends-losing-streak-to-seven-weeks-despite-friday-rebound-as-texas-ai-data-center-concerns-mount/cNGVsqsR9IZ">Stocktwits: Hut 8 losing streak on Texas data center concerns</a></li>
@@ -361,7 +404,41 @@ now:"41% off the high at 10x trailing earnings. Base metals fell with miners thi
 risk:"Peruvian social and political risk and copper prices.",
 watch:"Copper World financing and construction decision."}
 ];
-D.forEach(d=>{d.off=100*(d.p/d.hi-1);d.pos=Math.max(0,Math.min(1,(d.p-d.lo)/(d.hi-d.lo)));});
+/* Sep 9, 2026 close (publication day) and what happened since */
+const PUB={
+CLS:[460.9,"Climbed to about $552 in early October, then fell steadily after the free cash flow outlook cut and 2027 capex plan, and with the wider AI hardware selloff."],
+MAU:[19.84,"Fell with gold. A pre-production developer has no cash flow to offset a lower metal price, so the shares moved about twice as much as gold."],
+TNZ:[72.7,"One of the larger declines among non-miners. My search found no company-specific catalyst, so check its Q3 results for the cause."],
+VNP:[25.36,"The best mid-cap result on the list. Q3 EPS of $0.20 beat estimates of $0.16, adjusted EBITDA rose 7%, and management pointed to the high end of guidance. The shares jumped about 25% on Nov 3."],
+ASM:[10.14,"Tracked silver down, with roughly 1.4 times the metal's roughly 30% decline."],
+DSV:[13.11,"Fell with gold, moving about 1.8 times the metal's decline."],
+ABRA:[16.42,"A silver developer with no revenue, so it fell more than the metal."],
+GMIN:[52.4,"Held up better than most gold names, falling less than the gold price itself."],
+BDT:[69.77,"One of five gainers. Construction and infrastructure demand kept the shares rising through the market decline."],
+FDY:[5.39,"Copper explorers sold off with base metals. No production cash flow to cushion the move."],
+APM:[7.09,"Fell with silver, in line with other small silver producers."],
+HUT:[132.5,"Q3 missed estimates on Nov 4, and permitting concerns at the Nueces County, Texas site fed a seven-week losing streak."],
+"HPS.A":[244.19,"Slid about 19% in the month before Q3 results, which raised questions about capacity and demand timing."],
+MDA:[39.83,"One of five gainers. Backlog-driven earnings held the shares up while the space and defence theme stayed in favour."],
+ARA:[3.57,"Rare earth developers drifted lower with the wider resource sector."],
+FTG:[19.71,"The best performer since publication. Quarterly EPS for the period ended Aug 31 rose sharply, and the shares re-rated to about $32.50 by mid-October and held there."],
+TMQ:[4.85,"Gave back more of the policy-driven spike as the Ambler Road timeline stayed uncertain."],
+CEU:[19.02,"One of five gainers. Steady production chemicals demand and buybacks."],
+ARIS:[27.78,"Fell about twice as much as gold, a sign of higher perceived risk for a Colombian producer."],
+IMG:[28.4,"Fell slightly less than gold, helped by Côté Gold's growing cash flow."],
+PPTA:[34.21,"A long-dated developer facing litigation risk, so it fell more than twice as much as gold."],
+SKE:[45.5,"Held up well for a developer as Eskay Creek moved closer to production."],
+LUG:[96.6,"The most resilient gold name, nearly flat, supported by high-grade cash flow and its dividend."],
+USA:[7.37,"The worst performer since publication. Execution and cost concerns combined with silver's fall."],
+TSAT:[64.12,"Roughly flat, largely independent of the commodity and AI moves."],
+VLE:[14.33,"Modest decline. Its net cash balance sheet limited the downside."],
+EXE:[30.95,"Small decline for a defensive health care name. It still beat the commodity-heavy names on the list."],
+K:[41.75,"Fell more than twice as much as gold, a large move for a senior producer. That suggests investors had priced in a much higher gold price."],
+DPM:[60.55,"Fell about 1.6 times as much as gold."],
+HBM:[39.83,"Fell with copper and the base metals selloff in November."]
+};
+D.forEach(d=>{d.off=100*(d.p/d.hi-1);d.pos=Math.max(0,Math.min(1,(d.p-d.lo)/(d.hi-d.lo)));
+  const pb=PUB[d.t]; d.pub=pb[0]; d.spNote=pb[1]; d.sp=100*(d.p/d.pub-1);});
 
 const fmt=(n,dp=2)=>n.toLocaleString("en-CA",{minimumFractionDigits:dp,maximumFractionDigits:dp});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -384,6 +461,27 @@ function chart(){
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=s;
 }
 
+/* since-publication chart: diverging bars around zero */
+function pubchart(){
+  const svg=document.getElementById("pubchart"), cs=getComputedStyle(document.documentElement);
+  const good=cs.getPropertyValue("--good"), bad=cs.getPropertyValue("--bad"), muted=cs.getPropertyValue("--muted"),
+        line=cs.getPropertyValue("--line"), fg=cs.getPropertyValue("--fg"), acc=cs.getPropertyValue("--accent");
+  const rows=[...D].sort((a,b)=>b.sp-a.sp);
+  const W=900,L=64,R=56,T=30,rowH=20,H=T+rows.length*rowH+30,mn=-60,mx=70;
+  const x=v=>L+(v-mn)/(mx-mn)*(W-L-R);
+  const mono='font-family="JetBrains Mono,monospace"';
+  let s="";
+  for(let v=mn;v<=mx;v+=20){s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T-6}" y2="${H-26}" stroke="${line}" stroke-width="${v===0?1.5:1}"/><text x="${x(v)}" y="${H-10}" font-size="11" text-anchor="middle" fill="${muted}" ${mono}>${v>0?"+":""}${v}%</text>`;}
+  rows.forEach((d,i)=>{const y=T+i*rowH, x0=x(0), x1=x(d.sp);
+    s+=`<text x="${L-8}" y="${y+13}" font-size="11.5" text-anchor="end" fill="${fg}" ${mono}>${d.t}</text>`;
+    s+=`<rect x="${Math.min(x0,x1)}" y="${y+3}" width="${Math.abs(x1-x0)}" height="13" rx="2" fill="${d.sp<0?bad:good}"><title>${d.name}: ${fmt(d.sp,1)}%</title></rect>`;
+    s+=`<text x="${d.sp<0?x1-6:x1+6}" y="${y+13}" font-size="11" text-anchor="${d.sp<0?"end":"start"}" fill="${muted}" ${mono}>${d.sp>0?"+":""}${fmt(d.sp,0)}%</text>`;});
+  const xb=x(-1.5);
+  s+=`<line x1="${xb}" x2="${xb}" y1="${T-4}" y2="${H-26}" stroke="${acc}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  s+=`<text x="${xb+6}" y="${T-12}" font-size="11" fill="${acc}" ${mono}>TSX 60 ETF -1.5%</text>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML=s;
+}
+
 /* table */
 let sortK="rank",sortDir=1,sector="All";
 const sectors=["All",...new Set(D.map(d=>d.sector.split(" / ")[0]))];
@@ -398,7 +496,7 @@ function table(){
     return (typeof av==="string"?av.localeCompare(bv):av-bv)*sortDir;});
   document.querySelector("#tbl tbody").innerHTML=rows.map(d=>`<tr>
     <td class="r num">${d.rank}</td><td class="mono"><a href="#${id(d.t)}">${d.t}</a></td><td>${esc(d.name)}</td><td>${esc(d.sector)}</td>
-    <td class="r num">${fmt(d.gain,0)}%</td><td class="r num">${fmt(d.p)}</td><td class="r num">${fmt(d.mcap,2)}B</td>
+    <td class="r num">${fmt(d.gain,0)}%</td><td class="r num">${fmt(d.pub)}</td><td class="r num">${fmt(d.p)}</td><td class="r num ${d.sp<0?"neg":"pos"}">${d.sp>0?"+":""}${fmt(d.sp,1)}%</td><td class="r num">${fmt(d.mcap,2)}B</td>
     <td class="r num neg">${fmt(d.off,1)}%</td><td class="r num">${d.pe?fmt(d.pe,1)+"x":"&ndash;"}</td>
     <td class="r num">${d.y?fmt(d.y,2)+"%":"&ndash;"}</td><td><span class="pill s-${d.stance}">${d.stance}</span></td></tr>`).join("");
   document.querySelectorAll("#tbl th").forEach(th=>th.setAttribute("aria-sort",th.dataset.k===sortK?(sortDir>0?"ascending":"descending"):"none"));
@@ -413,7 +511,9 @@ function cards(){
     <span class="pill s-${d.stance}">${d.stance}</span></div>
     <div class="stats">
       <div class="stat"><span class="k">3-yr gain</span><span class="v">${fmt(d.gain,0)}%</span></div>
-      <div class="stat"><span class="k">Price</span><span class="v">$${fmt(d.p)}</span></div>
+      <div class="stat"><span class="k">Sep 9 close</span><span class="v">$${fmt(d.pub)}</span></div>
+      <div class="stat"><span class="k">Nov 27 close</span><span class="v">$${fmt(d.p)}</span></div>
+      <div class="stat"><span class="k">Since Sep 9</span><span class="v ${d.sp<0?"neg":"pos"}">${d.sp>0?"+":""}${fmt(d.sp,1)}%</span></div>
       <div class="stat"><span class="k">Mkt cap</span><span class="v">$${fmt(d.mcap,2)}B</span></div>
       <div class="stat"><span class="k">Off high</span><span class="v neg">${fmt(d.off,1)}%</span></div>
       <div class="stat"><span class="k">Trailing P/E</span><span class="v">${d.pe?fmt(d.pe,1)+"x":"n/m"}</span></div>
@@ -427,10 +527,12 @@ function cards(){
       <div><h4>Where it stands now</h4><p>${esc(d.now)}</p></div>
       <div><h4>Key risks</h4><p>${esc(d.risk)}</p></div>
     </div>
+    <p class="since"><b>Since publication:</b> ${esc(d.spNote)}</p>
     <p class="watch"><b>What to watch:</b> ${esc(d.watch)}</p>
   </article>`).join("");
 }
-filters();table();cards();chart();
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change",chart);
-new MutationObserver(chart).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+const charts=()=>{chart();pubchart();};
+filters();table();cards();charts();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",charts);
+new MutationObserver(charts).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 </script>
