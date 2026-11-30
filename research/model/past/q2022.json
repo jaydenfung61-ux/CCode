@@ -1,0 +1,131 @@
+{
+"ORA": {
+"sym": "AUGO",
+"uuid": "06025223-116e-4652-0fcd-659c584f1c5c",
+"cur": "USD",
+"p": 62.9,
+"hi": 110.32,
+"lo": 37.43,
+"pe": 12.44,
+"eps": 5.06,
+"y": 4.58,
+"sh": 83.86,
+"note": "Now trades on Nasdaq as AUGO (US dollars); price is the November 27 close."
+},
+"LAC": {
+"sym": "LAC.TO",
+"uuid": "4c0c1b34-2ebd-4c42-0e9e-c3830b6e294f",
+"cur": "CAD",
+"p": 1.9,
+"hi": 9.47,
+"lo": 1.72,
+"pe": 3.68,
+"eps": 0.5,
+"y": 0.0,
+"sh": 377.33,
+"note": "The 2022 entry was the pre-split Lithium Americas. Holders also received one Lithium Americas (Argentina) share, now Lithium Argentina (LAR), at C$4.97."
+},
+"PYR": {
+"sym": "PYR.TO",
+"uuid": "1d2c641c-27bc-4d72-07a1-d09c20470a70",
+"cur": "CAD",
+"p": 0.175,
+"hi": 0.68,
+"lo": 0.165,
+"pe": null,
+"eps": -0.01,
+"y": 0.0,
+"sh": 226.36
+},
+"TSU": {
+"sym": "TSU.TO",
+"uuid": "640d1c5a-5a92-4412-0f2b-1ce1674f121a",
+"cur": "CAD",
+"p": 29.31,
+"hi": 51.0,
+"lo": 28.45,
+"pe": 9.42,
+"eps": 3.08,
+"y": 0.0,
+"sh": 47.03
+},
+"KNT": {
+"sym": "KNT.TO",
+"uuid": "620c0e18-20bd-4262-08bc-364225981b6d",
+"cur": "CAD",
+"p": 24.86,
+"hi": 33.45,
+"lo": 19.76,
+"pe": 15.02,
+"eps": 1.5,
+"y": 0.0,
+"sh": 245.71
+},
+"WELL": {
+"sym": "WELL.TO",
+"uuid": "45112ca0-2da0-4552-03e6-286c70631e57",
+"cur": "CAD",
+"p": 3.27,
+"hi": 5.19,
+"lo": 3.06,
+"pe": null,
+"eps": -0.5,
+"y": 0.0,
+"sh": 256.61
+},
+"TFII": {
+"sym": "TFII.TO",
+"uuid": "11011423-8480-4172-041b-03935664117a",
+"cur": "CAD",
+"p": 132.84,
+"hi": 233.85,
+"lo": 121.01,
+"pe": 21.35,
+"eps": 6.13,
+"y": 1.42,
+"sh": 81.8
+},
+"PRU": {
+"sym": "PRU.TO",
+"uuid": "056b6c0e-2122-4552-0830-719b5a580351",
+"cur": "CAD",
+"p": 5.89,
+"hi": 6.88,
+"lo": 4.2,
+"pe": null,
+"eps": null,
+"y": 3.2,
+"sh": 1323.36,
+"note": "Primary listing is the ASX; the TSX line trades thinly, and the feed's P/E and EPS for it are not usable."
+},
+"CR": {
+"status": "acquired",
+"by": "Tourmaline Oil",
+"closed": "2024-10-01",
+"terms": "0.114802 Tourmaline shares per Crew share"
+},
+"ECN": {
+"status": "acquired",
+"by": "Warburg Pincus-led investor group",
+"closed": "2026-04-24",
+"terms": "C$3.10 cash per share"
+},
+"MAXR": {
+"status": "acquired",
+"by": "Advent International",
+"closed": "2023-05-03",
+"terms": "US$53.00 cash per share"
+},
+"PIPE": {
+"status": "acquired",
+"by": "Strathcona Resources",
+"closed": "2023-10-03",
+"terms": "0.067967 Strathcona shares per Pipestone share"
+},
+"IBG": {
+"status": "acquired",
+"by": "Arcadis",
+"closed": "2022-09",
+"terms": "C$19.50 cash per share"
+}
+}
